@@ -6,6 +6,8 @@
 >
 > **Glossário:** [`docs/01-dominio/glossario.md`](docs/01-dominio/glossario.md) — termos, siglas e notação usados no projeto.
 
+**Parte técnica:** a stack, a arquitetura, os requisitos e o escopo do sistema estão em [`SPECS.md`](SPECS.md). A presente página trata do **estudo**, da **pesquisa**, da **técnica** e das referências.
+
 ---
 
 ## Sumário
@@ -17,14 +19,10 @@
 5. [Modelo de pontuação e índices](#5-modelo-de-pontuação-e-índices)
 6. [Princípios do projeto](#6-princípios-do-projeto)
 7. [Ética em pesquisa e conformidade](#7-ética-em-pesquisa-e-conformidade)
-8. [Escopo](#8-escopo)
-9. [Requisitos](#9-requisitos)
-10. [Arquitetura](#10-arquitetura)
-11. [Etapas](#11-etapas)
-12. [Documentação planejada](#12-documentação-planejada)
-13. [Riscos](#13-riscos)
-14. [Referências](#14-referências)
-15. [Aviso](#15-aviso)
+8. [Documentação planejada](#8-documentação-planejada)
+9. [Riscos](#9-riscos)
+10. [Referências](#10-referências)
+11. [Aviso](#11-aviso)
 
 ---
 
@@ -45,7 +43,7 @@ Meu papel aqui é de **desenvolvimento e documentação técnica**. Não sou pes
 A ferramenta vai até onde termina a automação. O que vem depois é ato clínico, e não é automatizável.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph ferramenta["Ferramenta"]
         A["TCLE + consentimento"] --> B["Aplicação dos itens"] --> C["Cálculo dos escores"] --> D["Exportação da tabela"]
     end
@@ -284,7 +282,7 @@ Ver [§7.3](#73-anonimização-e-lgpd). Em resumo: o banco armazena apenas códi
 A coleta aplica **YSQ-S3 e triagem Lifetraps**, mas os trata como dois instrumentos distintos — não como duas partes de um mesmo escore.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph a["Braço A"]
         A1["YSQ-S3<br/>90 itens"] --> A2["Triagem Lifetraps<br/>22 × 2 tempos"]
     end
@@ -315,7 +313,7 @@ flowchart LR
 Esta seção é o núcleo técnico do projeto e a base do documento de regras de negócio a ser produzido.
 
 ```mermaid
-flowchart LR
+flowchart TD
     R["Respostas 1–6"]
 
     R --> Y["YSQ<br/>escore por esquema<br/>S_s · M_s · C_s"]
@@ -495,7 +493,7 @@ Esta seção não é burocracia. É o que separa uma ferramenta de coleta de dad
 A pesquisa com seres humanos no Brasil exige aprovação de um **Comitê de Ética em Pesquisa** credenciado, com registro na **Plataforma Brasil**, conforme a Resolução CNS nº 466/2012 e, no que couber, a Resolução CNS nº 510/2016.
 
 ```mermaid
-flowchart LR
+flowchart TD
     P["Protocolo e TCLE"] --> CEP["CEP"]
     CEP --> CAAE["CAAE + parecer favorável"]
     CAAE --> COL["Coleta"]
@@ -631,246 +629,46 @@ Sou paciente do pesquisador e construo a ferramenta da pesquisa dele. Isso deve 
 
 ---
 
-## 8. Escopo
-
-### 8.1 O que a ferramenta faz
-
-- Cadastra uma coleta com número de CAAE e versão do TCLE.
-- Apresenta o TCLE e registra o consentimento (versão + data/hora).
-- Gera código de participante e aplica o instrumento.
-- Valida completude e registra itens em branco explicitamente.
-- Calcula escore bruto, médio e contagem de itens extremos por esquema.
-- Calcula escores por domínio.
-- Calcula os dois indicadores de forma independente.
-- Guarda a memória de cálculo de cada escore.
-- Registra versão do instrumento, versão do algoritmo, modo de administração e data/hora.
-- Exporta a tabela de escores em CSV e JSON, com dicionário de dados.
-- Registra retirada de consentimento e executa exclusão auditável.
-- Opera em modo demonstração, sem gravar dados, antes da aprovação do CEP.
-
-### 8.2 O que a ferramenta não faz
-
-- Não emite diagnóstico, laudo ou parecer.
-- Não produz documento clínico. A saída é uma tabela de escores.
-- Não interpreta resultados por conta própria — não gera texto conclusivo.
-- Não usa IA para interpretar respostas.
-- Não coleta nome, e-mail, CPF, telefone ou IP.
-- Não envia dados para serviços de terceiros.
-- Não permite edição silenciosa de registros já submetidos.
-- Não publica nem distribui os itens do instrumento.
-- Não inventa normas populacionais que não existem.
-
-### 8.3 Configuração por coleta
-
-O instrumento não é fixo no código. A sessão é montada a partir de uma configuração, e essa configuração pertence à **coleta**, não ao paciente.
-
-| Nível | O que se define | Varia por participante? |
-|---|---|---|
-| **Coleta / braço** | Protocolos, versões, ordem, modelo de domínios, tempos | Não — igual para todos do braço |
-| **Sessão** | Apenas o que a coleta define | — |
-| **Participante** | Acessibilidade, pausa, retomada | Sim, sem alterar conteúdo |
-
-**Por que não por paciente.** Em pesquisa, todos os participantes do mesmo braço respondem ao mesmo instrumento, na mesma versão, com as mesmas instruções e na mesma ordem. Mudar o questionário por paciente quebra a comparabilidade, conflita com o protocolo aprovado no CEP e não se sustenta no método. Se o desenho exige grupos diferentes, isso é **braço de pesquisa** — declarado no protocolo e aprovado —, não um ajuste individual.
-
-A configuração carrega:
-
-- **Protocolo:** YSQ-S3, triagem Lifetraps ou testes de capítulo (um por armadilha).
-- **Versão** do instrumento e do banco de itens.
-- **Ordem** de aplicação — o contrabalanceamento é feito por braço, não por sorteio na hora.
-- **Modelo de domínios** (5 ou 4), quando há YSQ; proibido quando só há Lifetraps.
-- **Tempos** de resposta — a triagem exige infância e agora; YSQ e testes de capítulo têm tempo único.
-
-```mermaid
-flowchart LR
-    C["Configuração da coleta<br/>dois protocolos · versões · ordem · modelo"]
-    C --> A["Braço A<br/>YSQ → Lifetraps"]
-    C --> B["Braço B<br/>Lifetraps → YSQ"]
-    A --> S["Sessão montada<br/>apenas os blocos previstos"]
-    B --> S
-```
-
-A sessão apresenta **apenas** os blocos previstos. Item fora da configuração não aparece; protocolo não habilitado não roda; e a configuração aplicada é gravada nos metadados de cada sessão.
-
-> **Custo de resposta:** YSQ-S3 (90 itens) + triagem (22 afirmações × 2 tempos = 44 respostas) = 134 respostas. Com testes de capítulo, some 10 por armadilha. Isso entra no TCLE e no método.
-
----
-
-## 9. Requisitos
-
-### Funcionais
-
-| ID | Requisito |
-|---|---|
-| RF-01 | Configurar coleta com CAAE, versão do TCLE e versão do instrumento |
-| RF-02 | Apresentar TCLE e registrar consentimento com versão e timestamp |
-| RF-03 | Gerar código de participante sem dado identificável |
-| RF-04 | Aplicar os 90 itens com progresso e retomada |
-| RF-05 | Registrar item em branco explicitamente, sem imputação silenciosa |
-| RF-06 | Calcular `S_s`, `M_s`, `C_s` e `D_d` conforme a §5 |
-| RF-07 | Exibir e exportar os dois indicadores calculados separadamente |
-| RF-08 | Manter memória de cálculo acessível por escore |
-| RF-09 | Gravar versão do instrumento e do algoritmo em cada registro |
-| RF-10 | Exportar CSV e JSON com dicionário de dados |
-| RF-11 | Registrar retirada de consentimento e excluir dados do código, com auditoria |
-| RF-12 | Operar em modo demonstração sem persistência |
-| RF-13 | Emitir quantitativo de coletas para o relatório ao CEP |
-| RF-14 | Permitir escolher o modelo de domínios (5 ou 4) por coleta, gravando modelo, versão e regra de agregação |
-| RF-15 | Montar a sessão a partir da configuração da coleta, sem instrumento fixo no código |
-| RF-16 | Gravar a configuração aplicada (protocolos, versões, ordem, modelo) em cada sessão |
-| RF-17 | Registrar o braço de contrabalanceamento em cada sessão |
-| RF-18 | Exportar escores de YSQ e de Lifetraps em grupos separados, sem índice combinado |
-
-### Não funcionais
-
-| ID | Requisito |
-|---|---|
-| RNF-01 | Determinismo nos cálculos, com aritmética decimal e arredondamento documentado |
-| RNF-02 | Nenhum item licenciado no repositório, em logs ou em exports de código |
-| RNF-03 | Criptografia em trânsito e em repouso |
-| RNF-04 | Ausência total de telemetria e de chamadas a terceiros |
-| RNF-05 | Trilha de auditoria imutável para criação, alteração e exclusão |
-| RNF-06 | Acessibilidade (WCAG 2.1 AA) e uso em celular |
-| RNF-07 | Backup criptografado com teste de restauração documentado |
-
----
-
-## 10. Arquitetura
-
-### 10.1 Como o participante responde
-
-A primeira decisão não é técnica, é metodológica: **como o participante responde**.
-
-| Modelo | Como funciona | Vantagens | Custos |
-|---|---|---|---|
-| **A — Aplicação assistida** | Pesquisador entrega um dispositivo; a ferramenta roda localmente | Sem exposição na internet; controle total do ambiente; menor risco de segurança | Exige presença física; logística de dispositivo |
-| **B — Aplicação remota** | Participante recebe link/código de uso único e responde de onde estiver | Alcance; conveniência; aderência | Superfície de exposição; necessidade de hospedagem segura; controle de ambiente menor |
-
-A escolha deve ser feita com o pesquisador e registrada no método. A recomendação inicial é o **modelo A** para a primeira coleta: reduz risco jurídico e de segurança, e a literatura sobre equivalência digital/papel não exige aplicação remota.
-
-### 10.2 Topologia de execução
-
-A aplicação roda em **Docker Compose**. O **Postgres é externo ao compose** — já existe e é compartilhado, e a aplicação se conecta a ele pela rede.
-
-```mermaid
-flowchart LR
-    subgraph compose["Docker Compose"]
-        APP["app<br/>interface · motor de escore · gestão da coleta · auditoria · exportação"]
-        ITENS[("itens/<br/>volume somente leitura")]
-        APP --- ITENS
-    end
-
-    PG[("Postgres<br/>já existente, fora do compose")]
-
-    APP -- "TLS se não estiver no mesmo host" --> PG
-```
-
-O banco de itens **não** fica no Postgres compartilhado: ele é um arquivo licenciado, montado como volume somente-leitura no contêiner da aplicação. Isso mantém os itens fora do banco e fora do controle de versão.
-
-### 10.3 Como a aplicação alcança o Postgres
-
-Três formas, em ordem de preferência:
+## 8. Documentação planejada
 
 ```mermaid
 flowchart TD
-    A{"O Postgres roda em contêiner?"}
-    A -- "Sim" --> B["Rede Docker compartilhada<br/>conectar pelo nome do serviço"]
-    A -- "Não" --> C{"Está na mesma máquina?"}
-    C -- "Sim" --> D["host.docker.internal<br/>não use 127.0.0.1"]
-    C -- "Não" --> E["IP fixo + TLS<br/>sslmode=verify-full"]
-```
+    docs["docs/"]
 
-Preferir nome de serviço ou `host.docker.internal` a IP: endereço IP muda, nome não. E, se o Postgres estiver em outra máquina, o tráfego carrega dados de saúde — TLS deixa de ser recomendação e passa a ser requisito.
+    docs --> d01["01-dominio/"]
+    d01 --> d0101["modelo-teorico.md<br/>EIDs, domínios, necessidades, modos"]
+    d01 --> d0102["instrumentos.md<br/>YSQ-S3, Lifetraps e os demais"]
+    d01 --> d0103["glossario.md<br/>termos, siglas e notação ✅"]
 
-> **macOS:** contêineres não alcançam o `localhost` do host. Para um Postgres rodando fora do Docker na mesma máquina, use `host.docker.internal` — `127.0.0.1` aponta para o próprio contêiner e a conexão falha.
+    docs --> d02["02-regras-de-negocio/"]
+    d02 --> d0201["pontuacao-ysq.md<br/>fórmulas, arredondamento, dados ausentes"]
+    d02 --> d0202["pontuacao-lifetraps.md"]
+    d02 --> d0203["niveis-e-cortes.md<br/>origem de cada limiar"]
+    d02 --> d0204["configuracao-de-sessao.md<br/>protocolos, ordem, tempos, modelo"]
+    d02 --> d0205["matriz-rastreabilidade.md<br/>regra, fonte e versão"]
 
-### 10.4 Requisitos de segurança da conexão
+    docs --> d03["03-pesquisa/"]
+    d03 --> d0301["protocolo.md<br/>resumo do protocolo aprovado (sem dados)"]
+    d03 --> d0302["tcle.md<br/>versões do termo e histórico"]
+    d03 --> d0303["dicionario-de-dados.md<br/>uma entrada por coluna exportada"]
+    d03 --> d0304["decisoes-metodologicas.md<br/>imputação, exclusão, modalidade"]
+    d03 --> d0305["plano-de-analise.md<br/>análises separadas por instrumento, braço"]
 
-| Requisito | Motivo |
-|---|---|
-| TLS com verificação de certificado (`sslmode=verify-full`) quando o banco não está no mesmo host | Dados de saúde em trânsito |
-| Postgres sem exposição pública — nunca com `5432` aberto para a internet | Superfície de ataque |
-| Credenciais fora do compose e do repositório, via `.env` ignorado ou *secrets* | Vazamento acidental |
-| Usuário de banco com privilégio mínimo, restrito ao schema da aplicação | Contenção de dano |
-| Volume do Postgres em disco criptografado (FileVault ou equivalente) | Criptografia em repouso |
-| Backup por `pg_dump` criptografado, com teste de restauração | Perda de dados |
+    docs --> d04["04-conformidade/"]
+    d04 --> d0401["cep.md<br/>CAAE, pareceres, emendas"]
+    d04 --> d0402["licenciamento.md<br/>compra e termos da licença"]
+    d04 --> d0403["seguranca.md<br/>criptografia, acesso, backup, incidentes ✅"]
 
-O detalhamento está em `docs/04-conformidade/seguranca.md`.
-
-### 10.5 Decisões estruturais
-
-1. **O banco de itens é dado, não código.** Carregado de arquivo licenciado, com identificador de versão. Trocar de instrumento não exige alterar o motor.
-2. **As regras de escore são declarativas.** Cada regra declara fórmula, fonte e versão. O motor executa regras; não as contém hardcoded.
-3. **Anonimização na origem.** Não existe campo de nome no modelo de dados. Se não existe, não vaza.
-
-### 10.6 Stack e padrão de código
-
-| Peça | Escolha | Papel |
-|---|---|---|
-| Linguagem | **Python 3.12+** | Implementação |
-| Arquitetura | **Cosmic Python** (*Architecture Patterns with Python*, Percival & Gregory, 2020) | Domínio puro, service layer, repository e unit of work |
-| Terminal | **Rich** | Apresentação da CLI do pesquisador — não é a interface do participante |
-| Lint e formatação | **ruff** | `select = [E, F, I, UP, B, SIM, C4, PT, RUF]`, linha de 100 |
-| Testes | **pytest** | Marcadores `unit`, `integration`, `e2e`; integração contra Postgres real, nunca SQLite |
-| Execução | **Docker Compose** | Aplicação em contêiner; Postgres externo ao compose |
-| Banco | **PostgreSQL** | Já existente, acessado por conexão de rede |
-
-A regra de dependência é a de sempre: `domain` não importa SQLAlchemy, Rich, framework web nem `os`; `service_layer` depende de `domain` e de protocolos; `adapters` implementam os protocolos; `entrypoints` chamam a camada de serviço. Se a fórmula de escore estiver no SQL, no controller ou no template, ela deixa de ser auditável — e é justamente a auditabilidade que dá valor ao projeto.
-
-O framework web ainda não está decidido, e isso não bloqueia nada: o domínio não depende dele. A estrutura de diretórios, os casos de uso, a estratégia de testes e os anti-padrões estão em [`docs/05-tecnico/arquitetura.md`](docs/05-tecnico/arquitetura.md).
-
----
-
-## 11. Etapas
-
-| Etapa | Entrega | Estado |
-|---|---|---|
-| **0 — Fundação** | Este README, referências, arquitetura, segurança da infraestrutura | Em andamento |
-| **1 — Regras de negócio** | Fórmulas, casos-limite, dados ausentes, matriz de rastreabilidade | Próxima |
-| **2 — Alinhamento com o protocolo** | Instrumento, TCLE e versões conferidos contra o projeto aprovado no CEP | Planejada |
-| **3 — Modelo de dados** | Esquema de dados, versionamento de instrumento e de resultado | Planejada |
-| **4 — Motor de escore** | Cálculo com testes sobre dados sintéticos | Planejada |
-| **5 — Fluxo de coleta** | TCLE, código de participante, aplicação, exportação | Planejada |
-| **6 — Piloto** | Aplicação com dados sintéticos e revisão do pesquisador | Planejada |
-| **7 — Coleta** | Uso real, somente após parecer favorável do CEP | Planejada |
-
-A ordem importa: cada etapa só começa quando a anterior está documentada. O valor do projeto está na explicitude, não na velocidade.
-
----
-
-## 12. Documentação planejada
-
-```
-docs/
-├─ 01-dominio/
-│  ├─ modelo-teorico.md          # EIDs, domínios, necessidades, modos
-│  ├─ instrumentos.md            # YSQ-S3, Lifetraps e os demais
-│  └─ glossario.md               # termos, siglas e notação                    ✅
-├─ 02-regras-de-negocio/
-│  ├─ pontuacao-ysq.md           # fórmulas, arredondamento, dados ausentes
-│  ├─ pontuacao-lifetraps.md
-│  ├─ niveis-e-cortes.md         # origem de cada limiar
-│  ├─ configuracao-de-sessao.md  # protocolos, ordem, tempos, modelo
-│  └─ matriz-rastreabilidade.md  # regra → fonte → versão
-├─ 03-pesquisa/
-│  ├─ protocolo.md               # resumo do protocolo aprovado (sem dados)
-│  ├─ tcle.md                    # versões do termo e histórico
-│  ├─ dicionario-de-dados.md     # uma entrada por coluna exportada
-│  ├─ decisoes-metodologicas.md  # imputação, exclusão, modalidade
-│  └─ plano-de-analise.md        # análises separadas por instrumento, braço
-├─ 04-conformidade/
-│  ├─ cep.md                     # CAAE, pareceres, emendas
-│  ├─ licenciamento.md           # compra e termos da licença
-│  └─ seguranca.md               # criptografia, acesso, backup, incidentes  ✅
-└─ 05-tecnico/
-   ├─ arquitetura.md             # camadas, casos de uso, testes, stack        ✅
-   └─ modelo-de-dados.md         # schema, versionamento, migrações
+    docs --> d05["05-tecnico/"]
+    d05 --> d0501["arquitetura.md<br/>camadas, casos de uso, testes, stack ✅"]
+    d05 --> d0502["modelo-de-dados.md<br/>schema, versionamento, migrações"]
 ```
 
 `✅` = documento já escrito.
 
 ---
 
-## 13. Riscos
+## 9. Riscos
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
@@ -889,7 +687,7 @@ docs/
 
 ---
 
-## 14. Referências
+## 10. Referências
 
 ### Obras fundadoras
 
@@ -936,7 +734,7 @@ docs/
 
 ---
 
-## 15. Aviso
+## 11. Aviso
 
 Este repositório documenta uma ferramenta de apoio a uma pesquisa de mestrado. Não é um produto, não é um serviço e não substitui avaliação psicológica.
 
