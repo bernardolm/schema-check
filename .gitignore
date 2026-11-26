@@ -1,0 +1,30 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Banco de itens licenciado (nunca versionar)
+itens/
+instrumentos/*.json
+
+# Dados de pesquisa e exportações
+data/
+exports/
+*.dump
+*.dump.age
+*.sql.gz
+*.csv
+
+# Backups
+backups/
+
+# Sistema e dependências
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
