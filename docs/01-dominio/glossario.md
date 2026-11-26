@@ -300,4 +300,4 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 4. **Termo sem fonte** → marcar como **hipótese do projeto**, nunca como padrão científico.
 5. **Termo licenciado** → descrever o conceito, nunca reproduzir o item ou a grade de interpretação.
 
-As referências completas estão no README, §14.
+As referências completas estão no README, §10.

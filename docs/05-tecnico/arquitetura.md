@@ -168,7 +168,7 @@ sequenceDiagram
 
 O planejador não conhece o texto dos itens: recebe um `BancoDeItens` e pede por `(protocolo, versão, armadilha)`. O adaptador do arquivo licenciado implementa esse protocolo; os testes usam um banco sintético, sem nenhum item real.
 
-A configuração pertence à **coleta**, não ao participante. O que varia por participante é o braço e ajustes de acessibilidade. Ver README §8.3.
+A configuração pertence à **coleta**, não ao participante. O que varia por participante é o braço e ajustes de acessibilidade. Ver [SPECS.md](../SPECS.md), seção 1.3 (Configuração por coleta).
 
 ---
 

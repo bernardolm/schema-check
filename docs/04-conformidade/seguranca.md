@@ -19,7 +19,7 @@ Documento de decisões sobre execução, conexão com o banco e proteção dos d
 ## 2. Topologia
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph compose["Docker Compose"]
         APP["app<br/>volume itens/ somente leitura"]
     end
