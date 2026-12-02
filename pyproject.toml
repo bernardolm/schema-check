@@ -13,7 +13,7 @@ authors = [{ name = "Bernardo" }]
 
 # Dependências de execução.
 # sqlalchemy e psycopg são os adaptadores propostos para o padrão Repository
-# (ver docs/tecnico/arquitetura.md).
+# (ver ARCHITECTURE.md).
 # NiceGUI é o framework web para o formulário do participante e para servir
 # a documentação gerada pelo MkDocs.
 dependencies = [
@@ -32,8 +32,8 @@ dev = [
 ]
 
 # MkDocs, tema Material e plugin de navegação, instalados só na imagem que
-# gera o site estático (Dockerfile e dev/compose/Dockerfile). Não é preciso
-# instalar na máquina do desenvolvedor: o Makefile roda o MkDocs em container.
+# gera o site estático (estágio docs do Dockerfile). Não é preciso instalar na
+# máquina do desenvolvedor: o Makefile roda o MkDocs em container.
 docs = [
     "mkdocs-awesome-nav>=3.3.0",
     "mkdocs-material>=9.8.2",

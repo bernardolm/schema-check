@@ -7,7 +7,7 @@
 #
 # Uso:
 #   docker build -t schema-check .
-#   docker run -p 8080:8080 schema-check
+#   docker run -p 8123:8123 schema-check
 
 FROM python:3.14-alpine AS docs
 
@@ -29,6 +29,7 @@ FROM python:3.14-alpine AS app
 
 ENV UV_PROJECT_ENVIRONMENT=/opt/app
 ENV PATH="/opt/app/bin:$PATH"
+ENV PYTHONPATH=/app/src
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 COPY pyproject.toml uv.lock /opt/project/
 RUN cd /opt/project && uv sync --frozen --no-install-project --no-cache
@@ -38,6 +39,6 @@ WORKDIR /app
 COPY --from=docs /docs/site ./site/
 COPY src/schema_check ./src/schema_check
 
-EXPOSE 8080
+EXPOSE 8123
 
 CMD ["python", "-m", "schema_check.entrypoints.web.main"]

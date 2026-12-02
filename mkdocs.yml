@@ -1,5 +1,5 @@
 site_name: schema-check
-site_url: http://localhost:13140
+site_url: http://localhost:8123/docs/
 site_description: Documentação do schema-check — coleta e correção de instrumentos de Terapia do Esquema para pesquisa de mestrado.
 copyright: Documentação mantida pelo pesquisador responsável. Fase 0 — documentação.
 
