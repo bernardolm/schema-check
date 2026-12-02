@@ -15,70 +15,52 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 
 | Termo | Sentidos | Como usar |
 |---|---|---|
-| **Protocolo** | (a) instrumento clínico (YSQ, Lifetraps); (b) protocolo de pesquisa aprovado no CEP; (c) `Protocol` de tipagem no código | Qualificar: "protocolo clínico", "protocolo de pesquisa", "protocolo de tipagem" |
-| **Aplicação** | (a) ato de aplicar o instrumento; (b) software | "aplicação do instrumento" vs. "aplicação web" |
-| **Domínio** | (a) agrupamento de esquemas; (b) camada de software (`domain/`); (c) domínio de internet | "domínio de esquemas" vs. "camada de domínio" |
-| **Instrumento** | questionário licenciado (YSQ, Lifetraps) | Não confundir com a ferramenta (software) |
-| **Ferramenta** | o schema-check | "a ferramenta" = o software |
+| **Protocolo** | (a) instrumento clínico (YSQ, Lifetraps); (b) protocolo de pesquisa aprovado no CEP | Qualificar: "protocolo clínico" ou "protocolo de pesquisa" |
+| **Aplicação** | ato de aplicar o instrumento | "aplicação do instrumento" |
+| **Domínio** | agrupamento de esquemas por necessidade emocional não atendida | "domínio de esquemas" |
+| **Instrumento** | questionário licenciado (YSQ, Lifetraps) | Não confundir com a ferramenta que o aplica |
+| **Ferramenta** | o schema-check | "a ferramenta" = o schema-check |
 | **Sessão** | uma administração do instrumento a um participante | Não confundir com sessão de psicoterapia |
 | **Coleta** | o estudo ou evento de coleta como um todo | "a coleta" = o conjunto; "a sessão" = o participante |
-| **Esquema** | EID, o construto clínico | Não confundir com esquema de banco de dados |
-| **Modo** | modo esquemático, estado momentâneo | Não confundir com modo de operação do software |
+| **Esquema** | EID, o construto clínico | "esquema" = EID |
+| **Modo** | modo esquemático, estado momentâneo | "modo esquemático" |
 | **Escore** | resultado numérico calculado | "pontuação" é sinônimo; "índice" é escore derivado; "nível" é faixa descritiva |
-| **Braço** | grupo de contrabalanceamento | Não confundir com ramo de código |
+| **Braço** | grupo de contrabalanceamento | "braço" = grupo da coleta |
 
 ## 2. Siglas e acrônimos
 
 | Sigla | Expansão | Uso no projeto |
 |---|---|---|
 | **ANPD** | Autoridade Nacional de Proteção de Dados | Autoridade competente da LGPD |
-| **CA** | Certificate Authority (Autoridade Certificadora) | Certificado que assina o TLS do Postgres |
 | **CAAE** | Certificado de Apresentação para Apreciação Ética | Identifica a pesquisa na Plataforma Brasil |
 | **CEP** | Comitê de Ética em Pesquisa | Aprova a pesquisa com seres humanos |
 | **CFP** | Conselho Federal de Psicologia | Edita a Resolução nº 31/2022 e mantém o SATEPSI |
-| **CLI** | Command-Line Interface | Interface de terminal do pesquisador, feita em Rich |
 | **CNS** | Conselho Nacional de Saúde | Edita as Resoluções nº 466/2012 e nº 510/2016 |
 | **CONEP** | Comissão Nacional de Ética em Pesquisa | Instância nacional do sistema CEP/CONEP |
 | **CPF** | Cadastro de Pessoas Físicas | Exemplo de dado identificável que a ferramenta não coleta |
 | **CSV** | Comma-Separated Values | Formato de exportação tabular |
-| **DDD** | Domain-Driven Design | Base conceitual do Cosmic Python |
 | **DOI** | Digital Object Identifier | Identificador de artigos nas referências |
-| **E2E** | End-to-end | Marcador dos testes de fluxo completo |
 | **ECR** | Ensaio Clínico Randomizado | Desenho dos estudos de eficácia citados |
 | **EID** | Esquema Inicial Desadaptativo | Construto central da Terapia do Esquema |
 | **GAAPCC** | Grupo de Avaliação e Atendimento em Psicoterapia Cognitivo-Comportamental | Grupo da PUCRS que adaptou o YSQ-S3 ao Brasil |
-| **HTTP** | Hypertext Transfer Protocol | Protocolo da aplicação web |
 | **IA** | Inteligência Artificial | Explicitamente fora do escopo de interpretação |
 | **ICC** | Intraclass Correlation Coefficient | Coeficiente de correlação intraclasse |
 | **IP** | Internet Protocol | Endereço de rede; não é coletado dos participantes |
 | **JSON** | JavaScript Object Notation | Formato de exportação e de configuração |
 | **LGPD** | Lei Geral de Proteção de Dados Pessoais | Lei nº 13.709/2018 |
-| **LUKS** | Linux Unified Key Setup | Criptografia de volume em servidor Linux |
-| **ORM** | Object-Relational Mapping | SQLAlchemy, na camada de adapters |
-| **PII** | Personally Identifiable Information | Dado pessoal identificável; ausente do banco por desenho |
+| **PII** | Personally Identifiable Information | Dado pessoal identificável; ausente da coleta por desenho |
 | **PT-BR** | Português do Brasil | Idioma da documentação e da versão validada |
 | **PUCRS** | Pontifícia Universidade Católica do Rio Grande do Sul | Instituição do GAAPCC |
-| **RF** | Requisito Funcional | O que a ferramenta faz |
-| **RNF** | Requisito Não Funcional | Como a ferramenta se comporta |
 | **RR** | Risco Relativo | Medida de efeito citada em Giesen-Bloo et al. (2006) |
-| **SAN** | Subject Alternative Name | Campo do certificado que lista o nome ou IP do servidor |
 | **SATEPSI** | Sistema de Avaliação de Testes Psicológicos | Lista os testes aprovados pelo CFP |
 | **SMD** | Standardized Mean Difference | Diferença média padronizada |
 | **SMI** | Schema Mode Inventory | Inventário de modos esquemáticos |
-| **SQL** | Structured Query Language | Linguagem do Postgres |
-| **SPSS** | Statistical Package for the Social Sciences | Software de análise estatística |
+| **SPSS** | Statistical Package for the Social Sciences | Pacote de análise estatística |
 | **ST** | Schema Therapy | Terapia do Esquema |
 | **TCLE** | Termo de Consentimento Livre e Esclarecido | Base da participação na pesquisa |
 | **TEPT** | Transtorno de Estresse Pós-Traumático | População clínica citada na validade preditiva |
 | **TFP** | Transference-Focused Psychotherapy | Psicoterapia focada na transferência |
-| **TLS** | Transport Layer Security | Criptografia em trânsito |
 | **TPB** | Transtorno de Personalidade Borderline | Principal indicação estudada da ST |
-| **TUI** | Terminal User Interface | Interface de terminal para o participante; fora do escopo atual |
-| **UoW** | Unit of Work | Unidade de trabalho, uma transação por caso de uso |
-| **URL** | Uniform Resource Locator | Endereço de conexão |
-| **UUID** | Universally Unique Identifier | Identificador técnico de coleta ou registro |
-| **VO** | Value Object | Objeto de valor, imutável e comparado por valor |
-| **WCAG** | Web Content Accessibility Guidelines | Diretrizes de acessibilidade; meta 2.1 AA |
 | **YCI** | Young Compensation Inventory | Inventário de compensação |
 | **YPI** | Young Parenting Inventory | Inventário de estilos parentais |
 | **YRAI** | Young–Rygh Avoidance Inventory | Inventário de evitação |
@@ -120,7 +102,7 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 
 | Termo | Definição |
 |---|---|
-| **Alocação** | Designação do participante a um braço. É definida no protocolo; a ferramenta registra, não sorteia. |
+| **Alocação** | Designação do participante a um braço. É definida no protocolo; a coleta registra, não sorteia. |
 | **Anonimização** | Processo que torna a reidentificação praticamente impossível. Só se completa com a destruição da chave de ligação. |
 | **Braço** | Grupo de uma coleta com a mesma configuração. Aqui: A (YSQ → Lifetraps) e B (Lifetraps → YSQ). |
 | **CAAE** | Certificado de Apresentação para Apreciação Ética, que identifica a pesquisa na Plataforma Brasil. |
@@ -139,7 +121,7 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Parecer** | Manifestação do CEP sobre o protocolo. Sem parecer favorável, não há coleta. |
 | **Participante** | Pessoa que consente em participar da pesquisa. Preferir a "paciente", que é termo clínico. |
 | **Plataforma Brasil** | Sistema nacional de registro e acompanhamento de pesquisas com seres humanos. |
-| **Pseudonimização** | Tratamento que substitui identificadores por um código, mantendo a chave de ligação. É o que a ferramenta faz. |
+| **Pseudonimização** | Tratamento que substitui identificadores por um código, mantendo a chave de ligação. É o desenho da coleta. |
 | **Reidentificação** | Recuperação da identidade de um participante a partir de dados supostamente anônimos. |
 | **Retirada de consentimento** | Direito do participante de sair da pesquisa a qualquer momento, com exclusão auditável dos dados. |
 | **TCLE** | Termo de Consentimento Livre e Esclarecido: documento lido antes de qualquer item, com versão registrada. |
@@ -148,55 +130,7 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Vício de consentimento** | Comprometimento da voluntariedade, por exemplo quando o convite vem do próprio terapeuta. |
 | **Voluntariedade** | Condição de o participante poder recusar ou sair sem consequência para o cuidado. |
 
-## 5. Técnica e arquitetura
-
-| Termo | Definição |
-|---|---|
-| **Adapter** | Camada que implementa as abstrações do domínio e da camada de serviço: ORM, repositórios, leitura do arquivo licenciado, exportação. |
-| **Agregado** | Conjunto de entidades tratado como unidade de consistência. Aqui: `Instrumento`, `Aplicacao` e `Resultado`. |
-| **Append-only** | Trilha em que só se acrescenta; correção é novo registro, nunca sobrescrita. |
-| **Banco de itens** | Arquivo licenciado com os itens do instrumento, carregado em runtime e mantido fora do controle de versão. |
-| **Bloco** | Trecho da sessão com protocolo, tempo e itens, na ordem de aplicação. |
-| **Configuração da coleta** | Protocolos, versões, ordem, modelo de domínios e tempos. Vale para o braço inteiro. |
-| **Configuração da sessão** | A configuração da coleta aplicada a um participante, acrescida do braço e de ajustes de acessibilidade. |
-| **Container** | Unidade isolada de execução. A aplicação roda em container; o Postgres é externo. |
-| **Dicionário de dados** | Documento com uma entrada por coluna exportada, explicando significado e escala. |
-| **Docker Compose** | Orquestração da aplicação em containers. |
-| **Domínio (camada)** | `domain/`: entidades, objetos de valor, regras e cálculos. Não importa SQLAlchemy, Rich nem framework web. |
-| **Entrypoint** | Ponto de entrada: CLI em Rich e, no futuro, a interface web. |
-| **Exportação** | Geração de CSV e JSON com escores, metadados e dicionário de dados, em grupos separados por instrumento. |
-| **Invariante** | Condição que o agregado garante sempre, como "não existe resposta sem consentimento". |
-| **Item** | Uma afirmação do instrumento, respondida em escala Likert de 1 a 6. |
-| **Memória de cálculo** | Registro da fórmula, das entradas e da versão do algoritmo que produziu um escore. |
-| **Migração** | Alteração versionada do schema do banco. |
-| **Modo demonstração** | Execução sem persistência, usada antes da aprovação do CEP e em testes. |
-| **Postgres** | Banco relacional já existente, externo ao compose. |
-| **Repositório** | Abstração que devolve objetos de domínio, nunca objetos ORM. |
-| **Service layer** | Camada de casos de uso: orquestra domínio, repositórios e unidade de trabalho. |
-| **Sessão** | Uma administração do instrumento a um participante, com configuração e braço registrados. |
-| **Trilha de auditoria** | Registro imutável de criação, alteração, exportação e exclusão. |
-| **Unit of Work** | Uma transação por caso de uso: consentimento, respostas, resultado e auditoria entram juntos ou não entram. |
-| **Value Object** | Objeto imutável, comparado por valor, que carrega validação. Ex.: `CodigoParticipante`, `Resposta`. |
-| **Versionamento** | Registro da versão do instrumento, do banco de itens e do algoritmo em cada resultado. |
-| **Volume** | Diretório montado no container. O banco de itens é um volume somente-leitura. |
-
-## 6. Segurança da infraestrutura
-
-| Termo | Definição |
-|---|---|
-| **age** | Ferramenta de criptografia de arquivos usada nos backups. |
-| **Backup** | Cópia cifrada do banco, com teste de restauração documentado. |
-| **Criptografia em repouso** | Proteção do dado armazenado: disco cifrado, volume cifrado ou coluna cifrada. |
-| **Criptografia em trânsito** | Proteção do dado em rede, por TLS. |
-| **FileVault** | Criptografia de disco do macOS. |
-| **LUKS** | Criptografia de volume em Linux. |
-| **pg_dump** | Utilitário de backup lógico do Postgres. |
-| **pgcrypto** | Extensão do Postgres para cifrar colunas, quando a criptografia de disco não é suficiente. |
-| **Secret** | Credencial fornecida ao container sem ficar na imagem ou no repositório. |
-| **sslmode** | Parâmetro da URL de conexão que define o modo de TLS. |
-| **verify-full** | Modo que valida o certificado e o nome do host. `require` apenas cifra, sem validar. |
-
-## 7. Notação e estatística
+## 5. Notação e estatística
 
 | Símbolo | Significado | Onde aparece |
 |---|---|---|
@@ -217,19 +151,19 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | `z` | Escore padronizado: `(M_s − μ_s) / σ_s` | [Pontuação](../estudo/pontuacao.md) |
 | `T` | Escore T: `50 + 10·z` | [Pontuação](../estudo/pontuacao.md) |
 
-## 8. Termos do projeto
+## 6. Termos do projeto
 
 | Termo | Definição |
 |---|---|
 | **schema-check** | Nome do projeto e da ferramenta. Hífen, minúsculas. |
-| **Fase 0** | Etapa de documentação, anterior ao código de aplicação. |
+| **Fase 0** | Etapa de documentação do estudo e das regras, anterior à coleta. |
 | **Documento de regras de negócio** | Especificação das fórmulas, casos-limite, dados ausentes e rastreabilidade. |
 | **Matriz de rastreabilidade** | Tabela que liga cada regra à fonte e à versão. |
 | **Modo demonstração** | Execução com dados sintéticos, sem gravar dados reais. |
-| **Retirada de consentimento** | Evento que dispara a exclusão auditável dos dados do código. |
+| **Retirada de consentimento** | Evento que dispara a exclusão auditável dos dados do participante. |
 | **Exclusão auditável** | Exclusão registrada na trilha, com quem solicitou e quando. |
 
-## 9. Manutenção
+## 7. Manutenção
 
 1. **Termo novo** → nova entrada, na seção correspondente.
 2. **Sigla nova** → expansão na primeira ocorrência do documento e entrada na seção 2.
