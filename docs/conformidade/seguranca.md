@@ -198,5 +198,4 @@ flowchart TD
     B --> C["3. Avaliar<br/>houve dado identificável? chave de ligação envolvida?"]
     C --> D["4. Comunicar<br/>pesquisador, CEP e, se cabível, ANPD e titulares"]
     D --> E["5. Corrigir<br/>causa raiz, não só o sintoma"]
-    E --> F["6. Documentar<br/>o registro faz parte da prestação de contas"]
 ```

@@ -11,8 +11,6 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 - Nomes em inglês aparecem quando são o nome oficial do instrumento ou da técnica.
 - Quando não há fonte publicada, o termo é marcado como **hipótese do projeto**.
 
----
-
 ## 1. Termos que se confundem
 
 | Termo | Sentidos | Como usar |
@@ -28,8 +26,6 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Modo** | modo esquemático, estado momentâneo | Não confundir com modo de operação do software |
 | **Escore** | resultado numérico calculado | "pontuação" é sinônimo; "índice" é escore derivado; "nível" é faixa descritiva |
 | **Braço** | grupo de contrabalanceamento | Não confundir com ramo de código |
-
----
 
 ## 2. Siglas e acrônimos
 
@@ -91,8 +87,6 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **YSQ-R** | Young Schema Questionnaire – Revised | Versão derivada por Rasch, 116 itens |
 | **YSQ-S3** | Young Schema Questionnaire – Short Form 3 | Forma breve, 90 itens |
 
----
-
 ## 3. Conceitos clínicos
 
 | Termo | Definição |
@@ -122,56 +116,7 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Teste de capítulo** | Questionário de 10 itens que acompanha cada capítulo de *Reinvente sua Vida*, com faixa de 10 a 60. |
 | **Triagem** | Questionário de 22 afirmações de *Reinvente sua Vida*, respondido para a infância e para os últimos seis meses. |
 
----
-
-## 4. Os 18 esquemas
-
-| Esquema | Domínio (5 domínios) | Definição em uma linha |
-|---|---|---|
-| **Privação Emocional** | Desconexão e Rejeição | Expectativa de que o desejo de cuidado, empatia e afeto não será atendido. |
-| **Abandono/Instabilidade** | Desconexão e Rejeição | Expectativa de que vínculos importantes serão perdidos ou se tornarão instáveis. |
-| **Desconfiança/Abuso** | Desconexão e Rejeição | Expectativa de que os outros irão machucar, enganar, humilhar ou usar. |
-| **Isolamento Social/Alienação** | Desconexão e Rejeição | Sensação de não pertencer, de ser diferente ou excluído do grupo. |
-| **Defectividade/Vergonha** | Desconexão e Rejeição | Sensação de ser defeituoso, indesejado ou inferior, com medo de exposição. |
-| **Dependência/Incompetência** | Autonomia e Desempenho Prejudicados | Crença de que não se consegue lidar sozinho com as demandas cotidianas. |
-| **Vulnerabilidade ao Dano ou Doença** | Autonomia e Desempenho Prejudicados | Medo desproporcional de que uma catástrofe iminente aconteça. |
-| **Emaranhamento/Self subdesenvolvido** | Autonomia e Desempenho Prejudicados | Envolvimento excessivo com outros, com identidade própria pouco desenvolvida. |
-| **Fracasso** | Autonomia e Desempenho Prejudicados | Crença de que se é inadequado ou fracassado nas áreas valorizadas. |
-| **Arrogo/Grandiosidade** | Limites Prejudicados | Senso de superioridade, de merecer privilégios e de não estar sujeito às regras. |
-| **Autocontrole/Autodisciplina Insuficientes** | Limites Prejudicados | Dificuldade em tolerar frustração e em sustentar metas e limites. |
-| **Subjugação** | Orientação para o Outro | Submissão excessiva às necessidades e opiniões dos outros para evitar conflito. |
-| **Autossacrifício** | Orientação para o Outro | Foco excessivo em atender necessidades alheias, em detrimento das próprias. |
-| **Busca de Aprovação/Reconhecimento** | Orientação para o Outro | Necessidade excessiva de aprovação, admiração ou reconhecimento. |
-| **Negatividade/Pessimismo** | Supervigilância e Inibição | Foco desproporcional nos aspectos negativos e na expectativa de erro. |
-| **Inibição Emocional** | Supervigilância e Inibição | Inibição da expressão de emoções, necessidades e impulsos. |
-| **Padrões Inflexíveis/Hipercriticidade** | Supervigilância e Inibição | Padrões rígidos e crítica excessiva a si e aos outros. |
-| **Postura Punitiva** | Supervigilância e Inibição | Tendência a punir a si e aos outros por erros. |
-
-> No modelo de 4 domínios (Bach et al., 2018), oito esquemas mudam de domínio e dois domínios deixam de existir. Ver README §5.4.
-
----
-
-## 5. As 11 armadilhas
-
-| Armadilha | Área | Esquema homônimo | Definição em uma linha |
-|---|---|---|---|
-| **Abandono** | Segurança básica | Abandono/Instabilidade | Medo de que pessoas próximas vão embora; instabilidade nos vínculos. |
-| **Desconfiança e Abuso** | Segurança básica | Desconfiança/Abuso | Expectativa de traição, abuso ou humilhação. |
-| **Privação Emocional** | Conexão com os outros | Privação Emocional | Sensação de que ninguém atenderá às necessidades afetivas. |
-| **Exclusão Social** | Conexão com os outros | Isolamento Social/Alienação | Sensação de não pertencer a grupos ou à comunidade. |
-| **Defectividade** | Autoestima | Defectividade/Vergonha | Vergonha de si, sensação de ser defeituoso. |
-| **Fracasso** | Autoestima | Fracasso | Sensação de ser um fracasso ou de não conseguir. |
-| **Dependência** | Autonomia | Dependência/Incompetência | Dificuldade de funcionar sem apoio constante. |
-| **Vulnerabilidade** | Autonomia | Vulnerabilidade ao Dano ou Doença | Medo de catástrofe, doença ou perda. |
-| **Subjugação** | Expressão de si | Subjugação | Submissão às vontades alheias. |
-| **Padrões Inflexíveis** | Expressão de si | Padrões Inflexíveis/Hipercriticidade | Exigência e crítica constantes. |
-| **Arrogo** | Limites realistas | Arrogo/Grandiosidade | Superioridade e direito a privilégios. |
-
-> Sete esquemas não têm armadilha homônima: Emaranhamento/Self subdesenvolvido, Autocontrole/Autodisciplina Insuficientes, Autossacrifício, Busca de Aprovação/Reconhecimento, Negatividade/Pessimismo, Inibição Emocional e Postura Punitiva.
-
----
-
-## 6. Pesquisa, ética e proteção de dados
+## 4. Pesquisa, ética e proteção de dados
 
 | Termo | Definição |
 |---|---|
@@ -203,9 +148,7 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Vício de consentimento** | Comprometimento da voluntariedade, por exemplo quando o convite vem do próprio terapeuta. |
 | **Voluntariedade** | Condição de o participante poder recusar ou sair sem consequência para o cuidado. |
 
----
-
-## 7. Técnica e arquitetura
+## 5. Técnica e arquitetura
 
 | Termo | Definição |
 |---|---|
@@ -237,9 +180,7 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Versionamento** | Registro da versão do instrumento, do banco de itens e do algoritmo em cada resultado. |
 | **Volume** | Diretório montado no container. O banco de itens é um volume somente-leitura. |
 
----
-
-## 8. Segurança da infraestrutura
+## 6. Segurança da infraestrutura
 
 | Termo | Definição |
 |---|---|
@@ -255,32 +196,28 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **sslmode** | Parâmetro da URL de conexão que define o modo de TLS. |
 | **verify-full** | Modo que valida o certificado e o nome do host. `require` apenas cifra, sem validar. |
 
----
-
-## 9. Notação e estatística
+## 7. Notação e estatística
 
 | Símbolo | Significado | Onde aparece |
 |---|---|---|
-| `x_i` | Resposta ao item `i`, em `{1, 2, 3, 4, 5, 6}` | README §5.1 |
-| `I_s` | Conjunto de itens do esquema `s` | README §5.1 |
-| `S_s` | Soma bruta do esquema `s` (5–30 no YSQ-S3) | README §5.2 |
-| `M_s` | Média do esquema `s` (1–6) | README §5.2 |
-| `C_s` | Contagem de itens com escore 5 ou 6 no esquema `s` | README §5.2 |
-| `D_d` | Escore do domínio `d` | README §5.4 |
-| `H_t` | Escore da armadilha `t`: máximo dos quatro valores | README §5.5 |
-| `α` | Alfa de Cronbach, consistência interna | README §3.5 |
-| `ω` | Ômega de McDonald, consistência interna | README §3.5 |
-| `ICC` | Coeficiente de correlação intraclasse | README §3.5 |
-| `r` | Coeficiente de correlação | README §3.5 |
-| `g` | g de Hedges, tamanho de efeito | README §3.6 |
-| `SMD` | Diferença média padronizada | README §3.6 |
-| `RR` | Risco relativo | README §3.6 |
-| `z` | Escore padronizado: `(M_s − μ_s) / σ_s` | README §5.6 |
-| `T` | Escore T: `50 + 10·z` | README §5.6 |
+| `x_i` | Resposta ao item `i`, em `{1, 2, 3, 4, 5, 6}` | Estudo §5.1 |
+| `I_s` | Conjunto de itens do esquema `s` | Estudo §5.1 |
+| `S_s` | Soma bruta do esquema `s` (5–30 no YSQ-S3) | Estudo §5.2 |
+| `M_s` | Média do esquema `s` (1–6) | Estudo §5.2 |
+| `C_s` | Contagem de itens com escore 5 ou 6 no esquema `s` | Estudo §5.2 |
+| `D_d` | Escore do domínio `d` | Estudo §5.4 |
+| `H_t` | Escore da armadilha `t`: máximo dos quatro valores | Estudo §5.5 |
+| `α` | Alfa de Cronbach, consistência interna | Estudo §3.5 |
+| `ω` | Ômega de McDonald, consistência interna | Estudo §3.5 |
+| `ICC` | Coeficiente de correlação intraclasse | Estudo §3.5 |
+| `r` | Coeficiente de correlação | Estudo §3.5 |
+| `g` | g de Hedges, tamanho de efeito | Estudo §3.6 |
+| `SMD` | Diferença média padronizada | Estudo §3.6 |
+| `RR` | Risco relativo | Estudo §3.6 |
+| `z` | Escore padronizado: `(M_s − μ_s) / σ_s` | Estudo §5.6 |
+| `T` | Escore T: `50 + 10·z` | Estudo §5.6 |
 
----
-
-## 10. Termos do projeto
+## 8. Termos do projeto
 
 | Termo | Definição |
 |---|---|
@@ -288,16 +225,16 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 | **Fase 0** | Etapa de documentação, anterior ao código de aplicação. |
 | **Documento de regras de negócio** | Especificação das fórmulas, casos-limite, dados ausentes e rastreabilidade. |
 | **Matriz de rastreabilidade** | Tabela que liga cada regra à fonte e à versão. |
-| **Exclusão auditável** | Exclusão registrada na trilha, com quem solicitou e quando. Ver **Retirada de consentimento** (§6). |
+| **Modo demonstração** | Execução com dados sintéticos, sem gravar dados reais. |
+| **Retirada de consentimento** | Evento que dispara a exclusão auditável dos dados do código. |
+| **Exclusão auditável** | Exclusão registrada na trilha, com quem solicitou e quando. |
 
----
-
-## 11. Manutenção
+## 9. Manutenção
 
 1. **Termo novo** → nova entrada, na seção correspondente.
-2. **Sigla nova** → expansão na primeira ocorrência do documento e entrada na §2.
+2. **Sigla nova** → expansão na primeira ocorrência do documento e entrada na seção 2.
 3. **Definição alterada** → atualizar aqui e no documento que a usa, na mesma alteração.
 4. **Termo sem fonte** → marcar como **hipótese do projeto**, nunca como padrão científico.
 5. **Termo licenciado** → descrever o conceito, nunca reproduzir o item ou a grade de interpretação.
 
-As referências completas estão no README, §10.
+As referências completas estão no Estudo §Referências.
