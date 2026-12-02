@@ -23,7 +23,7 @@ dist: ## Gera o site estático do MkDocs em site/
 		-v "$(CURDIR)/site":/site \
 		$(DOCS_IMAGE) build --clean --strict --site-dir /site
 
-start: build ## Sobe a aplicação em Docker em http://localhost:8123
+start: build ## Sobe a aplicação em Docker em http://localhost:47123
 	@$(COMPOSE) up -d --no-build
 
 stop: ## Para os contêineres da aplicação

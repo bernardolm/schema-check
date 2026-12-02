@@ -93,7 +93,7 @@ def run() -> None:
     ui.run(
         title="schema-check",
         host="0.0.0.0",
-        port=8123,
+        port=47123,
         reload=False,
         storage_secret="schema-check-research-tool-do-not-use-in-production",
     )

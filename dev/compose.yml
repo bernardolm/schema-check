@@ -5,7 +5,7 @@
 # adicionado aqui como rota do NiceGUI.
 #
 # Uso:
-#   make start    # constrói a imagem e sobe em http://localhost:8123
+#   make start    # constrói a imagem e sobe em http://localhost:47123
 #   make stop     # para os contêineres
 #   make remove   # remove os contêineres
 
@@ -19,7 +19,7 @@ services:
     container_name: schema-check-web
     image: schema-check/web:dev
     ports:
-      - "8123:8123"
+      - "47123:47123"
     networks:
       - schema-check-web
 

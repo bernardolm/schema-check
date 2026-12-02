@@ -7,7 +7,7 @@
 #
 # Uso:
 #   docker build -t schema-check .
-#   docker run -p 8123:8123 schema-check
+#   docker run -p 47123:47123 schema-check
 
 FROM python:3.14-alpine AS docs
 
@@ -39,6 +39,6 @@ WORKDIR /app
 COPY --from=docs /docs/site ./site/
 COPY src/schema_check ./src/schema_check
 
-EXPOSE 8123
+EXPOSE 47123
 
 CMD ["python", "-m", "schema_check.entrypoints.web.main"]
