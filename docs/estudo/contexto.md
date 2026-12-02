@@ -18,7 +18,7 @@ O schema-check resolve quatro problemas concretos de uma coleta de pesquisa:
 - **Padronização.** Todos os participantes respondem ao mesmo instrumento, na mesma ordem, com as mesmas regras de validação.
 - **Correção determinística.** O escore é calculado por um algoritmo versionado, não por planilha editada à mão.
 - **Rastreabilidade.** Cada registro carrega a versão do instrumento e a versão do algoritmo que o produziu.
-- **Anonimização desde a origem.** O banco nasce com código de participante, não com nome.
+- **Anonimização desde a origem.** Os dados nascem com código de participante, não com nome.
 
 ## Meu papel e o que ele não é
 

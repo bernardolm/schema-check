@@ -22,7 +22,7 @@ A literatura sustenta a equivalência entre modalidades (Ferronato et al., 2023)
 ## 3. Completude e qualidade
 
 - Itens em branco são registrados como ausentes, nunca imputados silenciosamente.
-- O sistema informa ao participante quantos itens faltam antes da submissão final.
+- O participante é informado de quantos itens faltam antes da submissão final.
 - O pesquisador recebe, por participante, um indicador de completude.
 - Tempo de resposta é registrado como metadado, não como critério de exclusão automática.
 
@@ -37,11 +37,11 @@ A literatura sustenta a equivalência entre modalidades (Ferronato et al., 2023)
 - Exportação em formato tabular plano (CSV) e em JSON, prontos para R, Python ou SPSS.
 - Uma linha por participante, uma coluna por item, mais colunas de escores calculados.
 - Dicionário de dados documentado, com o significado de cada coluna.
-- Exportação nunca inclui dados identificáveis — porque eles não existem no banco.
+- Exportação nunca inclui dados identificáveis — porque eles não são coletados.
 
 ## 6. Anonimização
 
-O banco armazena apenas código de participante; a chave de ligação fica com o pesquisador, fora da aplicação. Ver a seção de Pesquisa e ética.
+A coleta registra apenas código de participante; a chave de ligação fica com o pesquisador, em meio separado. Ver a seção de Pesquisa e ética.
 
 ## 7. Dois instrumentos na mesma coleta
 

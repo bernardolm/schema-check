@@ -6,7 +6,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
 !!! warning "Fase 0 — documentação"
 
-    Ainda não existe código de aplicação, banco de itens nem motor de escore. Este repositório contém apenas o estudo que fundamenta o projeto.
+    Esta é a fase de documentação do estudo. Ainda não há coleta de dados.
 
 <div class="grid cards" markdown>
 
@@ -62,7 +62,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
 ## Sobre este projeto
 
-Este repositório documenta o **schema-check**, uma ferramenta web para aplicar, corrigir e tabular os instrumentos de identificação de esquemas da Terapia do Esquema em contexto de pesquisa.
+Este site documenta o **schema-check**, uma ferramenta para aplicar, corrigir e tabular os instrumentos de identificação de esquemas da Terapia do Esquema em contexto de pesquisa.
 
 **O que é:** uma calculadora de instrumento. Padroniza a aplicação, garante o cálculo correto dos escores e exporta dados rastreáveis e anonimizados.
 

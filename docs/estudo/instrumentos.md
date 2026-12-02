@@ -29,7 +29,7 @@ Cada capítulo traz ainda um teste mais detalhado de 10 itens, com faixas de int
 
 ## Dois protocolos distintos
 
-O estudo é motivado por duas obras, que descrevem **instrumentos diferentes** e não devem ser confundidos no código nem na análise:
+O estudo é motivado por duas obras, que descrevem **instrumentos diferentes** e não devem ser confundidos na análise:
 
 **a) *Terapia do Esquema: Guia de Técnicas Cognitivo-Comportamentais Inovadoras*** (Young, Klosko & Weishaar, 2003; ed. brasileira Artmed, 2008)
 
@@ -53,7 +53,7 @@ A coleta aplica **YSQ-S3 e triagem Lifetraps**, mas os trata como dois instrumen
 |---|---|
 | **Análise separada** | Escores de YSQ e de Lifetraps são calculados, armazenados e exportados em grupos separados. Nenhum índice combina os dois. |
 | **Ordem contrabalanceada** | Dois braços com conteúdo idêntico: YSQ→Lifetraps e Lifetraps→YSQ. O braço é registrado em cada sessão e entra na análise. |
-| **Alocação fora da ferramenta** | A distribuição dos participantes entre os braços é decisão do protocolo, feita pelo pesquisador. A ferramenta registra o braço; não sorteia. |
+| **Alocação** | A distribuição dos participantes entre os braços é decisão do protocolo, feita pelo pesquisador. A coleta registra o braço; não sorteia. |
 | **Custo de resposta reportado** | 90 + 44 = **134 respostas** por participante. O número vai para o TCLE e para o método. |
 | **Sem conversão entre instrumentos** | Não se deriva armadilha a partir de esquema, nem esquema a partir de armadilha. |
 
