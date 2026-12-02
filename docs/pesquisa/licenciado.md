@@ -4,13 +4,13 @@ Tenho os dois livros em papel, comprados em loja, com comprovante. Isso é relev
 
 ## O que a posse do livro dá e o que não dá
 
-A Lei nº 9.610/98 (Lei de Direitos Autorais) prevê, no art. 46, II, a reprodução de um único exemplar para uso privado e não comercial, feita pelo próprio copista; e, no art. 46, III, a citação para fins de estudo, na medida justificada pelo fim. O que a lei não faz é transferir a titularidade da obra: comprar o livro dá acesso legítimo ao conteúdo, não licença para reproduzi-lo em um sistema que administra o instrumento a terceiros.
+A Lei nº 9.610/98 (Lei de Direitos Autorais) prevê, no art. 46, II, a reprodução de um único exemplar para uso privado e não comercial, feita pelo próprio copista; e, no art. 46, III, a citação para fins de estudo, na medida justificada pelo fim. O que a lei não faz é transferir a titularidade da obra: comprar o livro dá acesso legítimo ao conteúdo, não licença para administrar o instrumento a terceiros.
 
 | Uso | Enquadramento |
 |---|---|
 | Ler, estudar, grifar, citar trechos na dissertação | Coberto (art. 46, III) |
 | Transcrever itens para uso próprio, em um único exemplar | Coberto, com folga (art. 46, II) |
-| Administrar os itens a participantes de uma pesquisa, via sistema | Uso do instrumento — é o que a licença do Instituto cobre |
+| Administrar os itens a participantes de uma pesquisa | Uso do instrumento — é o que a licença do Instituto cobre |
 
 ## O que cada livro contém
 
@@ -23,7 +23,7 @@ Ou seja: para o protocolo **Lifetraps**, os itens estão em um livro que possuí
 
 ## Consequência para o projeto
 
-- O banco de itens precisa registrar a **proveniência de cada instrumento**: obra e página, ou número e data da licença.
+- O registro dos itens precisa documentar a **proveniência de cada instrumento**: obra e página, ou número e data da licença.
 - O YSQ-S3 deve vir do **material licenciado do pesquisador** — na versão brasileira validada por Souza et al. (2020), não de uma transcrição de segunda mão.
 - O uso em pesquisa é contemplado pelo Instituto, que inclusive solicita o envio dos achados ao final, mas continua exigindo a compra da licença. Não é uso livre por ser acadêmico.
 - No Brasil, o **GAAPCC/PUCRS detém exclusividade** concedida por Young para traduzir, adaptar e validar o YSQ-S3, o YRAI, o YCI e o SMI.
@@ -34,10 +34,8 @@ Ou seja: para o protocolo **Lifetraps**, os itens estão em um livro que possuí
 |---|---|
 | Origem dos itens — Lifetraps | Transcrição fiel do exemplar próprio de *Reinvente sua Vida*. |
 | Origem dos itens — YSQ-S3 | Material licenciado adquirido pelo pesquisador. |
-| Onde os itens ficam | Fora do controle de versão, carregados em runtime. |
-| Publicação no repositório | Nenhuma. |
+| Publicação | Nenhuma reprodução dos itens. |
 | Alteração dos itens | Nenhuma. Texto transcrito fielmente, com aviso de copyright. |
 | **Anexo da dissertação** | A licença veda reproduzir os inventários em publicações. O apêndice não deve conter o YSQ-S3 completo sem autorização escrita. Descrever estrutura e fórmulas é possível; reproduzir os 90 itens, não. |
-| Compartilhamento do código | Permitido; o banco de itens fica de fora. |
 
 A distinção que sustenta o projeto: **descrever a estrutura e as fórmulas não reproduz o instrumento.** Um esquema tem cinco itens e seu escore é a média — isso é teoria publicada. Os itens em si são a parte protegida.

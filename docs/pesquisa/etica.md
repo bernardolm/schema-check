@@ -18,12 +18,12 @@ Consequências operacionais para a ferramenta:
 
 ## TCLE e consentimento
 
-O **Termo de Consentimento Livre e Esclarecido** é a base da participação. A ferramenta precisa tratá-lo como parte do fluxo, não como anexo:
+O **Termo de Consentimento Livre e Esclarecido** é a base da participação. O TCLE precisa ser tratado como parte da coleta, não como anexo:
 
 - o participante lê o TCLE **antes** de qualquer item do instrumento;
-- o consentimento é registrado com **versão do TCLE** e **data/hora**, sem exigir assinatura nominal no sistema (a via assinada fica com o pesquisador, em papel ou plataforma institucional);
+- o consentimento é registrado com **versão do TCLE** e **data/hora**, sem exigir assinatura nominal no registro (a via assinada fica com o pesquisador, em papel ou plataforma institucional);
 - o participante pode **interromper a qualquer momento**, e a interrupção é registrada;
-- a **retirada de consentimento** é prevista: o pesquisador pode solicitar a exclusão dos dados daquele código, e a ferramenta executa a exclusão de forma auditável;
+- a **retirada de consentimento** é prevista: o pesquisador pode solicitar a exclusão dos dados daquele código, e a exclusão é executada de forma auditável;
 - o participante recebe uma via ou cópia digital do termo.
 
 > **Ponto de atenção:** consentimento em pesquisa com participantes que são pacientes do pesquisador exige cuidado redobrado com voluntariedade. Ver Vínculo terapêutico e pesquisa.
@@ -38,17 +38,16 @@ Para pesquisa, a base legal típica é o art. 11, II, "c" — realização de es
 
 | Conceito | O que é | Situação aqui |
 |---|---|---|
-| **Pseudonimização** | Dados ligados a um código, com chave de ligação guardada separadamente | É o que a ferramenta faz |
+| **Pseudonimização** | Dados ligados a um código, com chave de ligação guardada separadamente | É o desenho da coleta |
 | **Anonimização** | Impossibilidade prática de reidentificação, sem chave | Só ocorre após destruição da chave |
 
 Isso importa porque pseudonimização **não** é anonimização: enquanto existir a chave, os dados continuam sendo pessoais e as obrigações da LGPD seguem valendo. Chamar de "anonimizado" o que é apenas codificado é um erro comum e, numa dissertação, um erro verificável.
 
 **Desenho adotado:**
 
-- o banco da aplicação guarda apenas **código de participante** (ex.: `P001`), sem nome, e-mail, CPF, telefone ou IP;
-- a **chave de ligação** (código ↔ pessoa) fica com o pesquisador, em meio separado, fora da aplicação e fora deste repositório;
+- a coleta registra apenas **código de participante** (ex.: `P001`), sem nome, e-mail, CPF, telefone ou IP;
+- a **chave de ligação** (código ↔ pessoa) fica com o pesquisador, em meio separado;
 - **nenhum campo de texto livre** é coletado, para evitar identificação acidental;
 - ao final da pesquisa, conforme o protocolo aprovado, a chave é destruída — e só então os dados se tornam efetivamente anonimizados;
 - prazos de guarda e de destruição seguem o que foi aprovado no CEP.
 
-**Medidas técnicas mínimas:** criptografia em trânsito e em repouso, controle de acesso por perfil, registro de acesso, backup criptografado, ausência de telemetria e de serviços de terceiros que recebam respostas.

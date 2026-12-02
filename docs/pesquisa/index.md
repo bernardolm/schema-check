@@ -4,7 +4,7 @@ O schema-check é uma ferramenta de apoio a uma pesquisa de mestrado com seres h
 
 !!! warning "Nenhuma coleta antes do CEP"
 
-    Nenhuma coleta pode ocorrer antes do parecer favorável do Comitê de Ética em Pesquisa (CEP). O sistema deve poder operar em modo "demonstração" sem gravar dados.
+    Nenhuma coleta pode ocorrer antes do parecer favorável do Comitê de Ética em Pesquisa (CEP). Deve existir modo demonstração, sem gravar dados.
 
 <div class="grid cards" markdown>
 
