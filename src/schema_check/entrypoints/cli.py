@@ -1,7 +1,7 @@
 """Ponto de entrada da CLI do pesquisador.
 
 A CLI é fina de propósito: formata e delega. Regra de escore não mora aqui —
-mora em ``schema_check.domain``. Ver ``docs/05-tecnico/arquitetura.md``.
+mora em ``schema_check.domain``. Ver ``ARCHITECTURE.md``.
 """
 
 from __future__ import annotations
