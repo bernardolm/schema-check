@@ -1,8 +1,0 @@
-# Ordem e títulos do menu desta pasta.
-use_index_title: true
-flatten_single_child_sections: true
-nav:
-  - Visão geral: index.md
-  - Arquitetura: arquitetura.md
-  - glob: "*"
-    ignore_no_matches: true

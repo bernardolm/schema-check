@@ -6,9 +6,6 @@ nav:
   - Estudo de mestrado: estudo
   - Pesquisa e ética: pesquisa
   - Glossário: glossario
-  - Especificação técnica: especificacao
   - Regras de negócio: regras-de-negocio
-  - Conformidade: conformidade
-  - Técnico: tecnico
   - glob: "*"
     ignore_no_matches: true
