@@ -1,8 +1,8 @@
 # SPECS — Especificação técnica do schema-check
 
-Esta seção reúne a **parte técnica do projeto**: escopo do sistema, requisitos, arquitetura, stack, infraestrutura e etapas de implementação.
+Este documento reúne a **parte técnica do projeto**: escopo do sistema, requisitos, infraestrutura e etapas de implementação. A arquitetura em camadas está em [`ARCHITECTURE.md`](ARCHITECTURE.md) e a segurança da operação em [`SECURITY.md`](SECURITY.md).
 
-A **fundamentação científica**, o **estudo**, a **pesquisa**, as **referências** e o **glossário** estão na pasta [`./docs/`](docs/). Esta separação é deliberada: quem lê o README está lendo a pesquisa; quem quer saber como o sistema será construído está lendo o SPECS.
+A **fundamentação científica**, o **estudo**, a **pesquisa**, as **referências** e o **glossário** estão na pasta [`./docs/`](docs/). Esta separação é deliberada: quem quer entender a pesquisa lê o site em `docs/`; quem quer saber como o sistema será construído lê o SPECS.
 
 > **Status:** fase 0 — documentação. Ainda não existe código de aplicação, banco de itens nem motor de escore. Este repositório contém apenas o estudo que fundamenta o projeto.
 
@@ -107,7 +107,7 @@ A sessão apresenta **apenas** os blocos previstos. Item fora da configuração 
 ### 3.1 Camadas e regra de dependência
 
 ```
-entrypoints/        CLI (Rich), web (a definir)
+entrypoints/        CLI (Rich), web (NiceGUI)
 service_layer/      casos de uso, UoW, comandos
 domain/             entidades, VOs, regras, escores
 adapters/           ORM, repositórios, exportação
@@ -170,7 +170,7 @@ Preferir nome de serviço ou `host.docker.internal` a IP: endereço IP muda, nom
 | Volume do Postgres em disco criptografado (FileVault ou equivalente) | Criptografia em repouso |
 | Backup por `pg_dump` criptografado, com teste de restauração | Perda de dados |
 
-O detalhamento está na seção de Conformidade.
+O detalhamento está em [`SECURITY.md`](SECURITY.md).
 
 ### 3.6 Decisões estruturais
 
@@ -182,78 +182,69 @@ O detalhamento está na seção de Conformidade.
 
 | Peça | Escolha | Papel |
 |---|---|---|
-| Linguagem | **Python 3.12+** | Implementação |
+| Linguagem | **Python 3.12+** (imagem Docker em 3.14) | Implementação |
 | Arquitetura | **Cosmic Python** (*Architecture Patterns with Python*, Percival & Gregory, 2020) | Domínio puro, service layer, repository e unit of work |
+| Interface web | **NiceGUI** | Documentação gerada pelo MkDocs e formulário do participante |
 | Terminal | **Rich** | Apresentação da CLI do pesquisador — não é a interface do participante |
 | Lint e formatação | **ruff** | `select = [E, F, I, UP, B, SIM, C4, PT, RUF]`, linha de 100 |
-| Testes | **pytest** | Marcadores `unit`, `integration`, `e2e`; integração contra Postgres real, nunca SQLite |
-| Execução | **Docker Compose** | Aplicação em contêiner; Postgres externo ao compose |
+| Testes | **pytest** | Marcadores `unit`, `integration`, `e2e`; integração contra PostgreSQL real, nunca SQLite |
+| Execução | **Docker Compose** | Aplicação em contêiner; PostgreSQL externo ao compose |
 | Banco | **PostgreSQL** | Já existente, acessado por conexão de rede |
 
-A regra de dependência é a de sempre: `domain` não importa SQLAlchemy, Rich, framework web nem `os`; `service_layer` depende de `domain` e de protocolos; `adapters` implementam os protocolos; `entrypoints` chamam a camada de serviço. Se a fórmula de escore estiver no SQL, no controller ou no template, ela deixa de ser auditável — e é justamente a auditabilidade que dá valor ao projeto.
+A regra de dependência é a de sempre: `domain` não importa SQLAlchemy, NiceGUI, Rich nem `os`; `service_layer` depende de `domain` e de protocolos; `adapters` implementam os protocolos; `entrypoints` chamam a camada de serviço. Se a fórmula de escore estiver no SQL, no controller ou no template, ela deixa de ser auditável — e é justamente a auditabilidade que dá valor ao projeto.
 
-O framework web ainda não está decidido, e isso não bloqueia nada: o domínio não depende dele.
+O detalhamento das camadas, do domínio e da estratégia de testes está em [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
 ## 4. Infraestrutura e execução
 
-A aplicação roda em **Docker Compose**. O **Postgres é externo ao compose** — já existe e é compartilhado, e a aplicação se conecta a ele pela rede.
+A aplicação roda em **Docker Compose**. O **PostgreSQL é externo ao compose** — já existe e é compartilhado, e a aplicação se conecta a ele pela rede. A porta local é **8123**.
 
-## Imagem de produção
+### 4.1 Imagem
 
-O Dockerfile constrói a imagem em dois estágios:
+O `Dockerfile` constrói a imagem em dois estágios:
 
-1. **Build:** o MkDocs Material gera o site estático a partir de `docs/`.
-2. **Site:** o NiceGUI serve esse site estático na home (`/`) e expõe a interface web do pesquisador.
-
-## Como a aplicação alcança o Postgres
+1. **docs:** o MkDocs Material gera o site estático a partir de `docs/`, com `--strict`.
+2. **app:** o NiceGUI serve esse site em `/docs`, redireciona a home (`/`) para ele e expõe a interface web do pesquisador.
 
 ```mermaid
 flowchart TD
-    A{"O Postgres roda em contêiner?"}
+    Docs["docs/<br/>estudo · pesquisa · glossário · regras"] --> MkDocs["mkdocs build --strict"]
+    MkDocs --> Site["site/<br/>HTML estático"]
+    Site --> App["NiceGUI<br/>porta 8123"]
+    App --> Browser[("Navegador<br/>localhost:8123")]
+```
+
+### 4.2 Como a aplicação alcança o PostgreSQL
+
+```mermaid
+flowchart TD
+    A{"O PostgreSQL roda em contêiner?"}
     A -- "Sim" --> B["Rede Docker compartilhada<br/>conectar pelo nome do serviço"]
     A -- "Não" --> C{"Está na mesma máquina?"}
     C -- "Sim" --> D["host.docker.internal<br/>não use 127.0.0.1"]
     C -- "Não" --> E["IP fixo + TLS<br/>sslmode=verify-full"]
 ```
 
-Preferir nome de serviço ou `host.docker.internal` a IP: endereço IP muda, nome não. E, se o Postgres estiver em outra máquina, o tráfego carrega dados de saúde — TLS deixa de ser recomendação e passa a ser requisito.
+Preferir nome de serviço ou `host.docker.internal` a IP: endereço IP muda, nome não. E, se o PostgreSQL estiver em outra máquina, o tráfego carrega dados de saúde — TLS deixa de ser recomendação e passa a ser requisito.
 
-> **macOS:** contêineres não alcançam o `localhost` do host. Para um Postgres rodando fora do Docker na mesma máquina, use `host.docker.internal` — `127.0.0.1` aponta para o próprio contêiner e a conexão falha.
+> **macOS:** contêineres não alcançam o `localhost` do host. Para um PostgreSQL rodando fora do Docker na mesma máquina, use `host.docker.internal` — `127.0.0.1` aponta para o próprio contêiner e a conexão falha.
 
-## Servidor web
+O detalhamento de credenciais, criptografia, backup, auditoria e resposta a incidente está em [`SECURITY.md`](SECURITY.md).
 
-O `web_server.py` serve o site estático gerado pelo MkDocs usando Starlette e uvicorn. Não há autenticação própria: é um site local de documentação, servido por Docker no computador do pesquisador.
+### 4.3 Comandos
 
-Uso:
-```
-uvicorn web_server:app --host 0.0.0.0 --port 13140
-```
-
-## Desenvolvimento com Docker Compose
-
-A pilha de desenvolvimento sobe o MkDocs com recarregamento automático na mesma porta usada em produção (13140):
-
-```mermaid
-flowchart TD
-    subgraph compose["Docker Compose"]
-        APP["mkdocs serve<br/>volume docs/ montado<br/>recarga automática"]
-    end
-
-    Browser[("Navegador<br/>localhost:13140")]
-
-    Browser --> APP
-```
-
-Comandos úteis:
-
-- `make mkdocs-image` — constrói a imagem do MkDocs.
-- `make build` — gera o site em `site/` para conferência local.
-- `make serve` — sobe o site com recarga automática, sem Compose.
-- `make run` — sobe a pilha de desenvolvimento em segundo plano (Compose).
-- `make stop` — derruba a pilha de desenvolvimento.
-- `make test-build` / `make test-serve` — constrói e sobe a imagem de produção localmente.
+| Comando | O que faz |
+|---|---|
+| `make build` | Constrói a imagem Docker da aplicação |
+| `make dist` | Gera o site estático do MkDocs em `site/` |
+| `make start` | Sobe a aplicação em Docker em `http://localhost:8123` |
+| `make stop` | Para os contêineres da aplicação |
+| `make remove` | Remove os contêineres da aplicação |
+| `make test` | Roda os testes unitários |
+| `make lint` | Roda o ruff |
+| `make format` | Formata o código Python com ruff |
 
 ---
 
@@ -261,7 +252,7 @@ Comandos úteis:
 
 | Etapa | Entrega | Estado |
 |---|---|---|
-| **0 — Fundação** | Este site de documentação, referências, arquitetura, segurança da infraestrutura | Em andamento |
+| **0 — Fundação** | Site de documentação do estudo, referências, SPECS, ARCHITECTURE e SECURITY | Em andamento |
 | **1 — Regras de negócio** | Fórmulas, casos-limite, dados ausentes, matriz de rastreabilidade | Próxima |
 | **2 — Alinhamento com o protocolo** | Instrumento, TCLE e versões conferidos contra o projeto aprovado no CEP | Planejada |
 | **3 — Modelo de dados** | Esquema de dados, versionamento de instrumento e de resultado | Planejada |
