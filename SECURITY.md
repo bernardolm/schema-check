@@ -42,6 +42,17 @@ fora dos backups do banco e fora do controle de versão.
 A documentação do projeto é gerada no build da imagem e servida pelo NiceGUI em
 `/docs`; ela não contém dado de participante nem item licenciado.
 
+### 2.1 Exposição na rede local
+
+O Compose publica a porta sem IP fixo (`"47123:47123"`), o que atende todas as
+interfaces da máquina e permite abrir o site de outro computador. Hoje o que
+está exposto é apenas a documentação do estudo.
+
+Quando o formulário do participante existir, a exposição muda de categoria:
+respostas de instrumento são dado de saúde. A partir daí, restringir a porta ao
+host (`127.0.0.1:47123:47123`) ou colocar à frente um proxy com autenticação e
+TLS — nunca deixar a coleta aberta na rede local.
+
 ---
 
 ## 3. Conexão com o PostgreSQL

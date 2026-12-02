@@ -14,7 +14,7 @@ A documentação técnica fica na raiz do repositório:
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Camadas, domínio, interface web, testes e qualidade |
 | [`SECURITY.md`](SECURITY.md) | Conexão, credenciais, criptografia, backup e auditoria |
 
-O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhost:47123`. A home (`/`) redireciona para `/docs/index.html`.
+O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhost:47123`. A home (`/`) redireciona para `/docs/index.html`. O contêiner publica a porta em todas as interfaces, então o mesmo site responde na rede local em `http://<ip-da-máquina>:47123`.
 
 ---
 
@@ -33,7 +33,7 @@ O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhos
 | `make help` | Lista os comandos disponíveis |
 | `make build` | Constrói a imagem Docker da aplicação |
 | `make dist` | Gera o site estático do MkDocs em `site/` |
-| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` e exibe os logs |
+| `make start` | Sobe a aplicação em Docker, mostra o endereço na rede local e exibe os logs |
 | `make stop` | Para os contêineres da aplicação |
 | `make remove` | Remove os contêineres da aplicação |
 | `make logs` | Exibe apenas os logs da aplicação |
@@ -52,6 +52,20 @@ make stop     # para os contêineres
 ```
 
 O MkDocs roda exclusivamente em container — não é preciso instalar na máquina. O Compose fica em [`dev/compose.yml`](dev/compose.yml); não há `docker-compose.yml` na raiz.
+
+### Acesso de outro computador
+
+O contêiner publica a porta em todas as interfaces da máquina, então o site responde em `http://localhost:47123` e em `http://<ip-da-máquina>:47123` — por exemplo `http://192.168.0.12:47123`. O `make start` imprime esse endereço.
+
+Se a máquina local responde e outra não, a causa é de rede, não do site. Na ordem:
+
+1. **Confirme no próprio servidor:** `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:47123/` deve devolver `200`.
+2. **Confirme o IP certo:** `hostname -I` no Linux e teste o IP indicado com o mesmo `curl`.
+3. **Confirme a publicação da porta:** `docker ps` deve mostrar `0.0.0.0:47123->47123/tcp`. Se mostrar `127.0.0.1:47123->47123/tcp`, a porta está presa ao localhost.
+4. **Libere no firewall do servidor:** `sudo ufw allow 47123/tcp` e `sudo ufw reload`. Redes de convidados e roteadores com isolamento de clientes também bloqueiam a comunicação entre máquinas.
+5. **Docker instalado via snap** não publica porta para fora da máquina; use o Docker do repositório oficial.
+
+O `mkdocs.yml` não define `site_url` de propósito: o site usa só caminhos relativos e funciona por qualquer host ou IP.
 
 ### Estrutura de pastas
 

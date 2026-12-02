@@ -213,10 +213,21 @@ flowchart TD
     Docs["docs/<br/>estudo · pesquisa · glossário · regras"] --> MkDocs["mkdocs build --strict"]
     MkDocs --> Site["site/<br/>HTML estático"]
     Site --> App["NiceGUI<br/>porta 47123"]
-    App --> Browser[("Navegador<br/>localhost:47123")]
+    App --> Browser[("Navegador<br/>localhost ou IP da máquina")]
 ```
 
-### 4.2 Como a aplicação alcança o PostgreSQL
+### 4.2 Acesso pela rede local
+
+O NiceGUI escuta em `0.0.0.0` (`SCHEMA_CHECK_HOST`) e o Compose publica a porta sem IP fixo (`"47123:47123"`), o que alcança todas as interfaces da máquina. O site responde em `http://localhost:47123` e em `http://<ip-da-máquina>:47123`. Se outra máquina não acessa:
+
+1. `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:47123/` no servidor deve devolver `200`;
+2. `docker ps` deve mostrar `0.0.0.0:47123->47123/tcp`;
+3. o firewall do servidor precisa liberar a porta (`sudo ufw allow 47123/tcp`);
+4. Docker via snap não publica a porta para fora da máquina.
+
+O `mkdocs.yml` não define `site_url`: o site usa caminhos relativos e funciona por qualquer host ou IP.
+
+### 4.3 Como a aplicação alcança o PostgreSQL
 
 ```mermaid
 flowchart TD
@@ -233,13 +244,13 @@ Preferir nome de serviço ou `host.docker.internal` a IP: endereço IP muda, nom
 
 O detalhamento de credenciais, criptografia, backup, auditoria e resposta a incidente está em [`SECURITY.md`](SECURITY.md).
 
-### 4.3 Comandos
+### 4.4 Comandos
 
 | Comando | O que faz |
 |---|---|
 | `make build` | Constrói a imagem Docker da aplicação |
 | `make dist` | Gera o site estático do MkDocs em `site/` |
-| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` e exibe os logs |
+| `make start` | Sobe a aplicação em Docker, mostra o endereço na rede local e exibe os logs |
 | `make stop` | Para os contêineres da aplicação |
 | `make remove` | Remove os contêineres da aplicação |
 | `make logs` | Exibe apenas os logs da aplicação |
