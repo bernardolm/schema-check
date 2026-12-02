@@ -8,8 +8,6 @@ Navegue pelas seções abaixo para localizar um termo ou sigla.
 - [Siglas e acrônimos](glossario.md)
 - [Conceitos clínicos](glossario.md)
 - [Pesquisa, ética e proteção de dados](glossario.md)
-- [Técnica e arquitetura](glossario.md)
-- [Segurança da infraestrutura](glossario.md)
 - [Notação e estatística](glossario.md)
 - [Termos do projeto](glossario.md)
 - [Manutenção](glossario.md)
