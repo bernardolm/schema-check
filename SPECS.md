@@ -223,7 +223,9 @@ O NiceGUI escuta em `0.0.0.0` (`SCHEMA_CHECK_HOST`) e o Compose publica a porta 
 1. `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:47123/` no servidor deve devolver `200`;
 2. `docker ps` deve mostrar `0.0.0.0:47123->47123/tcp`;
 3. o firewall do servidor precisa liberar a porta (`sudo ufw allow 47123/tcp`);
-4. Docker via snap não publica a porta para fora da máquina.
+4. Docker via snap não publica a porta para fora da máquina;
+5. proxy automático no cliente (WPAD/PAC) manda o endereço da rede local para um proxy;
+6. servidor com duas interfaces na mesma sub-rede (cabo e Wi-Fi) gera ARP flux — deixar uma só, ou `arp_ignore=1` e `arp_announce=2`.
 
 O `mkdocs.yml` não define `site_url`: o site usa caminhos relativos e funciona por qualquer host ou IP.
 

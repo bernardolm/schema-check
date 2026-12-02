@@ -64,6 +64,8 @@ Se a máquina local responde e outra não, a causa é de rede, não do site. Na 
 3. **Confirme a publicação da porta:** `docker ps` deve mostrar `0.0.0.0:47123->47123/tcp`. Se mostrar `127.0.0.1:47123->47123/tcp`, a porta está presa ao localhost.
 4. **Libere no firewall do servidor:** `sudo ufw allow 47123/tcp` e `sudo ufw reload`. Redes de convidados e roteadores com isolamento de clientes também bloqueiam a comunicação entre máquinas.
 5. **Docker instalado via snap** não publica porta para fora da máquina; use o Docker do repositório oficial.
+6. **Proxy automático no cliente** (WPAD/PAC) manda `http://192.168.0.12` para o proxy: desligue a descoberta automática ou exclua a rede local do proxy.
+7. **Servidor com duas interfaces na mesma sub-rede** (cabo e Wi-Fi) gera ARP flux e rota ambígua — resposta sai pela interface errada. Deixe uma interface só na sub-rede, ou aplique `arp_ignore=1` e `arp_announce=2`.
 
 O `mkdocs.yml` não define `site_url` de propósito: o site usa só caminhos relativos e funciona por qualquer host ou IP.
 
