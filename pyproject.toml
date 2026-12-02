@@ -13,12 +13,14 @@ authors = [{ name = "Bernardo" }]
 
 # Dependências de execução.
 # sqlalchemy e psycopg são os adaptadores propostos para o padrão Repository
-# (ver docs/05-tecnico/arquitetura.md). O framework web ainda não foi decidido
-# e, por isso, não aparece aqui.
+# (ver docs/tecnico/arquitetura.md).
+# NiceGUI é o framework web para o formulário do participante e para servir
+# a documentação gerada pelo MkDocs.
 dependencies = [
     "rich>=13.9",
     "sqlalchemy>=2.0",
     "psycopg[binary]>=3.2",
+    "nicegui>=1.4",
 ]
 
 [dependency-groups]
@@ -29,8 +31,17 @@ dev = [
     "testcontainers[postgres]>=4.8",
 ]
 
+# MkDocs, tema Material e plugin de navegação, instalados só na imagem que
+# gera o site estático (Dockerfile e dev/compose/Dockerfile). Não é preciso
+# instalar na máquina do desenvolvedor: o Makefile roda o MkDocs em container.
+docs = [
+    "mkdocs-awesome-nav>=3.3.0",
+    "mkdocs-material>=9.8.2",
+]
+
 [project.scripts]
 schema-check = "schema_check.entrypoints.cli:main"
+schema-check-web = "schema_check.entrypoints.web.main:run"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/schema_check"]
