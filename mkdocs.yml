@@ -1,5 +1,8 @@
 site_name: schema-check
 site_url: http://localhost:8123/docs/
+# O site é servido por StaticFiles do NiceGUI em /docs, sem resolução de
+# diretório. Com URLs sem barra final, cada página vira um .html explícito.
+use_directory_urls: false
 site_description: Documentação do schema-check — coleta e correção de instrumentos de Terapia do Esquema para pesquisa de mestrado.
 copyright: Documentação mantida pelo pesquisador responsável. Fase 0 — documentação.
 
