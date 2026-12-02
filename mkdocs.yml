@@ -1,5 +1,5 @@
 site_name: schema-check
-site_url: http://localhost:8123/docs/
+site_url: http://localhost:47123/docs/
 # O site é servido por StaticFiles do NiceGUI em /docs, sem resolução de
 # diretório. Com URLs sem barra final, cada página vira um .html explícito.
 use_directory_urls: false
@@ -90,6 +90,7 @@ markdown_extensions:
       pygments_lang_class: true
 
 extra:
+  generator: false
   social: []
 
 extra_css:
