@@ -1,0 +1,28 @@
+# Pilha de documentação e interface web do schema-check.
+#
+# O NiceGUI gera e serve o site estático do MkDocs na home (`/`).
+# Quando o formulário do participante (NiceGUI) estiver pronto, será adicionado
+# como rota aqui.
+#
+# Uso:
+#   docker compose -f dev/compose.yml up        # gera o site MkDocs e sobe o NiceGUI em http://localhost:8080
+#   docker compose -f dev/compose.yml down      # derruba
+
+services:
+
+  web:
+    build:
+      context: ..
+      dockerfile: ../Dockerfile
+    container_name: schema-check-web
+    image: schema-check/web:dev
+    ports:
+      - "8123:8080"
+    volumes:
+      - ..:/app
+    networks:
+      - schema-check-web
+
+networks:
+  schema-check-web:
+    driver: bridge
