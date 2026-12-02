@@ -218,7 +218,7 @@ flowchart TD
 
 ### 4.2 Acesso pela rede local
 
-O NiceGUI escuta em `0.0.0.0` (`SCHEMA_CHECK_HOST`) e o Compose publica a porta sem IP fixo (`"47123:47123"`), o que alcança todas as interfaces da máquina. O site responde em `http://localhost:47123` e em `http://<ip-da-máquina>:47123`. Se outra máquina não acessa:
+O NiceGUI escuta sempre em `0.0.0.0` e o Compose publica a porta sem IP fixo (`"47123:47123"`), o que alcança todas as interfaces da máquina. O site responde em `http://localhost:47123` e em `http://<ip-da-máquina>:47123`. Se outra máquina não acessa:
 
 1. `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:47123/` no servidor deve devolver `200`;
 2. `docker ps` deve mostrar `0.0.0.0:47123->47123/tcp`;
