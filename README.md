@@ -33,9 +33,10 @@ O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhos
 | `make help` | Lista os comandos disponíveis |
 | `make build` | Constrói a imagem Docker da aplicação |
 | `make dist` | Gera o site estático do MkDocs em `site/` |
-| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` |
+| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` e exibe os logs |
 | `make stop` | Para os contêineres da aplicação |
 | `make remove` | Remove os contêineres da aplicação |
+| `make logs` | Exibe apenas os logs da aplicação |
 | `make test` | Roda os testes unitários |
 | `make lint` | Roda o ruff |
 | `make format` | Formata o código Python com ruff |
@@ -44,7 +45,9 @@ Fluxo típico:
 
 ```bash
 make dist     # gera o site em site/ para conferência local
-make start    # constrói a imagem e sobe em http://localhost:47123
+make build    # constrói a imagem Docker
+make start    # sobe em http://localhost:47123 e mostra os logs
+make logs     # mostra os logs quando quiser
 make stop     # para os contêineres
 ```
 

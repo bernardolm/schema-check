@@ -239,9 +239,10 @@ O detalhamento de credenciais, criptografia, backup, auditoria e resposta a inci
 |---|---|
 | `make build` | Constrói a imagem Docker da aplicação |
 | `make dist` | Gera o site estático do MkDocs em `site/` |
-| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` |
+| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` e exibe os logs |
 | `make stop` | Para os contêineres da aplicação |
 | `make remove` | Remove os contêineres da aplicação |
+| `make logs` | Exibe apenas os logs da aplicação |
 | `make test` | Roda os testes unitários |
 | `make lint` | Roda o ruff |
 | `make format` | Formata o código Python com ruff |
