@@ -33,7 +33,7 @@ remove: ## Remove os contêineres da aplicação
 	@$(COMPOSE) down --remove-orphans
 
 logs: ## Exibe apenas os logs da aplicação
-	@$(COMPOSE) logs
+	@$(COMPOSE) logs -f
 
 test: ## Roda os testes unitários
 	@uv run pytest -m "not integration" -q
