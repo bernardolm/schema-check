@@ -1,5 +1,7 @@
 site_name: schema-check
-site_url: http://localhost:47123/docs/
+# Sem site_url de propósito: o site é servido em localhost, na rede local e no
+# servidor, por nomes e IPs diferentes. Com site_url fixo, o canonical e o
+# sitemap apontariam sempre para um único host.
 # O site é servido por StaticFiles do NiceGUI em /docs, sem resolução de
 # diretório. Com URLs sem barra final, cada página vira um .html explícito.
 use_directory_urls: false

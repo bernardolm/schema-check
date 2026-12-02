@@ -10,7 +10,6 @@
 #   make remove   # remove os contêineres
 
 services:
-
   web:
     build:
       context: ..
@@ -18,8 +17,14 @@ services:
       target: app
     container_name: schema-check-web
     image: schema-check/web:dev
+    # Sem IP antes da porta: o Docker publica em todas as interfaces da máquina
+    # (0.0.0.0 e ::), então o site responde em localhost e na rede local.
+    # "127.0.0.1:47123:47123" deixaria o site inacessível de outro computador.
     ports:
       - "47123:47123"
+    environment:
+      SCHEMA_CHECK_HOST: 0.0.0.0
+      PORT: "47123"
     networks:
       - schema-check-web
 

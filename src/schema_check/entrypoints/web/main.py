@@ -11,6 +11,7 @@ Docker) e servidos em ``/docs``.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from nicegui import app, ui
@@ -20,6 +21,12 @@ from schema_check import __version__
 # Diretório onde o MkDocs escreve o site estático.
 # main.py fica em src/schema_check/entrypoints/web/main.py; parents[4] é a raiz do projeto.
 SITE_DIR = Path(__file__).resolve().parents[4] / "site"
+
+# Endereço de escuta. 0.0.0.0 atende localhost e a rede local; 127.0.0.1
+# atenderia só a própria máquina. A porta precisa ser a mesma publicada pelo
+# Docker Compose (dev/compose.yml) e a mesma do Dockerfile.
+HOST = os.environ.get("SCHEMA_CHECK_HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "47123"))
 
 
 def _mkdocs_available() -> bool:
@@ -92,8 +99,8 @@ def run() -> None:
     """Inicializa o servidor web (NiceGUI)."""
     ui.run(
         title="schema-check",
-        host="0.0.0.0",
-        port=47123,
+        host=HOST,
+        port=PORT,
         reload=False,
         storage_secret="schema-check-research-tool-do-not-use-in-production",
     )

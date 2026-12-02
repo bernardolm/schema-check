@@ -22,8 +22,11 @@ dist: ## Gera o site estático do MkDocs em site/
 		-v "$(CURDIR)/site":/site \
 		$(DOCS_IMAGE) build --clean --strict --site-dir /site
 
-start: ## Sobe a aplicação em Docker em http://localhost:47123 e exibe os logs
+start: ## Sobe a aplicação em Docker, mostra o endereço na rede local e os logs
 	@$(COMPOSE) up -d
+	@ip=$$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($$i=="src"){print $$(i+1); exit}}'); \
+		if [ -z "$$ip" ]; then ip=$$(ipconfig getifaddr en0 2>/dev/null); fi; \
+		if [ -n "$$ip" ]; then echo "Rede local: http://$$ip:47123"; fi
 	@$(MAKE) --no-print-directory logs
 
 stop: ## Para os contêineres da aplicação
