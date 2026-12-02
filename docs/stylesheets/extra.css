@@ -1,0 +1,19 @@
+:root {
+  --md-text-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-code-font: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #00695c;
+  --md-primary-fg-color--light: #338f84;
+  --md-primary-fg-color--dark: #004d40;
+  --md-accent-fg-color: #00897b;
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-accent-fg-color);
+}

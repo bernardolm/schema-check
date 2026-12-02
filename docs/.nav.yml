@@ -1,0 +1,14 @@
+# Ordem e títulos do menu desta pasta. O glob "*" no fim põe no menu, em ordem alfabética, o que não está listado acima.
+use_index_title: true
+flatten_single_child_sections: true
+nav:
+  - Início: index.md
+  - Estudo de mestrado: estudo
+  - Pesquisa e ética: pesquisa
+  - Glossário: glossario
+  - Especificação técnica: especificacao
+  - Regras de negócio: regras-de-negocio
+  - Conformidade: conformidade
+  - Técnico: tecnico
+  - glob: "*"
+    ignore_no_matches: true

@@ -1,0 +1,93 @@
+site_name: schema-check
+site_url: http://localhost:13140
+site_description: Documentação do schema-check — coleta e correção de instrumentos de Terapia do Esquema para pesquisa de mestrado.
+copyright: Documentação mantida pelo pesquisador responsável. Fase 0 — documentação.
+
+# MkDocs copia todo arquivo dentro de docs_dir para o site, mesmo o que não
+# está no nav. Arquivos de código-fonte, banco de itens licenciado, dados de
+# participantes, exports e backups não devem entrar em docs/.
+
+exclude_docs: |
+  src/**
+  tests/**
+  .venv/**
+  __pycache__/
+  *.py
+  *.toml
+  *.lock
+  *.env
+  .env*
+
+theme:
+  name: material
+  language: pt-BR
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Usar tema escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Usar tema claro
+  features:
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.tracking
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+
+plugins:
+  - search:
+      lang: pt
+  - awesome-nav
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.details
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+
+extra:
+  social: []
+
+extra_css:
+  - stylesheets/extra.css
