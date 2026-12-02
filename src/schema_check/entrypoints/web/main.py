@@ -22,10 +22,10 @@ from schema_check import __version__
 # main.py fica em src/schema_check/entrypoints/web/main.py; parents[4] é a raiz do projeto.
 SITE_DIR = Path(__file__).resolve().parents[4] / "site"
 
-# Endereço de escuta. 0.0.0.0 atende localhost e a rede local; 127.0.0.1
-# atenderia só a própria máquina. A porta precisa ser a mesma publicada pelo
-# Docker Compose (dev/compose.yml) e a mesma do Dockerfile.
-HOST = os.environ.get("SCHEMA_CHECK_HOST", "0.0.0.0")
+# O servidor escuta sempre em todas as interfaces: localhost e rede local. A
+# porta vem de PORT (padrão 47123) e precisa ser a mesma publicada pelo Docker
+# Compose (dev/compose.yml) e a mesma exposta no Dockerfile.
+HOST = "0.0.0.0"
 PORT = int(os.environ.get("PORT", "47123"))
 
 

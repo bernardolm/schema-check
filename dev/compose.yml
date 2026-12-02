@@ -23,7 +23,6 @@ services:
     ports:
       - "47123:47123"
     environment:
-      SCHEMA_CHECK_HOST: 0.0.0.0
       PORT: "47123"
     networks:
       - schema-check-web
