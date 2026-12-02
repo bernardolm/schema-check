@@ -5,7 +5,7 @@
 DOCS_IMAGE ?= schema-check/docs:dev
 COMPOSE ?= docker compose -f dev/compose.yml
 
-.PHONY: help build dist start stop remove test lint format
+.PHONY: help build dist start stop remove logs test lint format
 
 help: ## Lista os comandos disponíveis
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -22,14 +22,18 @@ dist: ## Gera o site estático do MkDocs em site/
 		-v "$(CURDIR)/site":/site \
 		$(DOCS_IMAGE) build --clean --strict --site-dir /site
 
-start: ## Sobe a aplicação em Docker em http://localhost:47123
+start: ## Sobe a aplicação em Docker em http://localhost:47123 e exibe os logs
 	@$(COMPOSE) up -d
+	@$(MAKE) --no-print-directory logs
 
 stop: ## Para os contêineres da aplicação
 	@$(COMPOSE) stop
 
 remove: ## Remove os contêineres da aplicação
 	@$(COMPOSE) down --remove-orphans
+
+logs: ## Exibe apenas os logs da aplicação
+	@$(COMPOSE) logs
 
 test: ## Roda os testes unitários
 	@uv run pytest -m "not integration" -q
