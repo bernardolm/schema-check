@@ -318,7 +318,7 @@ Regras:
 
 ```mermaid
 flowchart TD
-    Browser[("Navegador<br/>localhost:8123")] --> Web["NiceGUI<br/>entrypoints/web"]
+    Browser[("Navegador<br/>localhost:47123")] --> Web["NiceGUI<br/>entrypoints/web"]
     Web --> Docs["/docs<br/>site estático do MkDocs"]
     Web --> SL["service_layer<br/>casos de uso"]
     SL --> Domain["domain<br/>regras e escores"]

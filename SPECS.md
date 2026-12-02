@@ -199,7 +199,7 @@ O detalhamento das camadas, do domínio e da estratégia de testes está em [`AR
 
 ## 4. Infraestrutura e execução
 
-A aplicação roda em **Docker Compose**. O **PostgreSQL é externo ao compose** — já existe e é compartilhado, e a aplicação se conecta a ele pela rede. A porta local é **8123**.
+A aplicação roda em **Docker Compose**. O **PostgreSQL é externo ao compose** — já existe e é compartilhado, e a aplicação se conecta a ele pela rede. A porta local é **47123**.
 
 ### 4.1 Imagem
 
@@ -212,8 +212,8 @@ O `Dockerfile` constrói a imagem em dois estágios:
 flowchart TD
     Docs["docs/<br/>estudo · pesquisa · glossário · regras"] --> MkDocs["mkdocs build --strict"]
     MkDocs --> Site["site/<br/>HTML estático"]
-    Site --> App["NiceGUI<br/>porta 8123"]
-    App --> Browser[("Navegador<br/>localhost:8123")]
+    Site --> App["NiceGUI<br/>porta 47123"]
+    App --> Browser[("Navegador<br/>localhost:47123")]
 ```
 
 ### 4.2 Como a aplicação alcança o PostgreSQL
@@ -239,7 +239,7 @@ O detalhamento de credenciais, criptografia, backup, auditoria e resposta a inci
 |---|---|
 | `make build` | Constrói a imagem Docker da aplicação |
 | `make dist` | Gera o site estático do MkDocs em `site/` |
-| `make start` | Sobe a aplicação em Docker em `http://localhost:8123` |
+| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` |
 | `make stop` | Para os contêineres da aplicação |
 | `make remove` | Remove os contêineres da aplicação |
 | `make test` | Roda os testes unitários |

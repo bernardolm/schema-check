@@ -14,7 +14,7 @@ A documentação técnica fica na raiz do repositório:
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Camadas, domínio, interface web, testes e qualidade |
 | [`SECURITY.md`](SECURITY.md) | Conexão, credenciais, criptografia, backup e auditoria |
 
-O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhost:8123`. A home (`/`) redireciona para `/docs/index.html`.
+O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhost:47123`. A home (`/`) redireciona para `/docs/index.html`.
 
 ---
 
@@ -33,7 +33,7 @@ O site é gerado com MkDocs e exibido pela interface NiceGUI em `http://localhos
 | `make help` | Lista os comandos disponíveis |
 | `make build` | Constrói a imagem Docker da aplicação |
 | `make dist` | Gera o site estático do MkDocs em `site/` |
-| `make start` | Sobe a aplicação em Docker em `http://localhost:8123` |
+| `make start` | Sobe a aplicação em Docker em `http://localhost:47123` |
 | `make stop` | Para os contêineres da aplicação |
 | `make remove` | Remove os contêineres da aplicação |
 | `make test` | Roda os testes unitários |
@@ -44,7 +44,7 @@ Fluxo típico:
 
 ```bash
 make dist     # gera o site em site/ para conferência local
-make start    # constrói a imagem e sobe em http://localhost:8123
+make start    # constrói a imagem e sobe em http://localhost:47123
 make stop     # para os contêineres
 ```
 
@@ -64,7 +64,7 @@ schema-check/
 ├─ pyproject.toml         # dependências, grupo docs (MkDocs), ruff e pytest
 ├─ uv.lock                # travamento de dependências
 ├─ dev/
-│  └─ compose.yml         # sobe a aplicação em Docker na porta 8123
+│  └─ compose.yml         # sobe a aplicação em Docker na porta 47123
 ├─ docs/                  # SOMENTE documentação do propósito do projeto
 │  ├─ estudo/             # contexto, fundamento, instrumentos, pontuação, referências
 │  ├─ pesquisa/           # ética, CEP, licenciamento, CFP/SATEPSI, vínculo
