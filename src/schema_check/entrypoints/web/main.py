@@ -25,6 +25,12 @@ def _mkdocs_available() -> bool:
     return SITE_DIR.is_dir() and (SITE_DIR / "index.html").exists()
 
 
+# Fonte Material Icons para renderizar ícones como :material-nome: no NiceGUI.
+app.add_head_html(
+    '<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outline" rel="stylesheet">'
+)
+
+
 @ui.page("/")
 async def home() -> None:
     """Home: exibe o conteúdo do website gerado pelo MkDocs.
@@ -33,8 +39,9 @@ async def home() -> None:
     Caso contrário, exibe um aviso de que a documentação ainda não foi gerada.
     """
     if _mkdocs_available():
-        # Redireciona para o índice estático do MkDocs.
-        ui.open("/docs/index.html", new_tab=False)
+        # Redireciona para o índice estático do MkDocs servido via
+        # app.add_static_files("/docs", ...).
+        ui.navigate.to("/docs/index.html")
         return
 
     with ui.column().classes("w-full max-w-2xl mx-auto p-4 gap-4"):
@@ -49,7 +56,7 @@ async def home() -> None:
             ui.label(
                 "Ainda não foi gerado o website de documentação. "
                 "Execute ``make build`` para gerar o site estático a partir de "
-                "``./docs/`` e, em seguida, ``make up`` para servi-lo via nginx."
+                "``./docs/``."
             ).classes("q-mb-md")
             ui.button(
                 "Gerar documentação (make build)",
@@ -63,42 +70,40 @@ async def home() -> None:
 
         with ui.card().classes("w-full q-pa-md"):
             ui.label("Seções da documentação").classes("text-h6 q-mb-md")
-            for secao, descricao in [
+            for secao, descricao, icone in [
                 (
                     "Estudo de mestrado",
                     "Contexto, fundamento teórico, instrumentos, pontuação e referências.",
+                    "school",
                 ),
                 (
                     "Pesquisa e ética",
                     "CEP/CONEP, LGPD, TCLE, licenciamento, CFP/SATEPSI, vínculo terapêutico.",
+                    "shield_check",
                 ),
-                ("Glossário", "Termos, siglas e notação usados em todo o projeto."),
+                ("Glossário", "Termos, siglas e notação usados em todo o projeto.", "book"),
                 (
                     "Especificação técnica",
                     "Escopo, requisitos, arquitetura Cosmic Python, infraestrutura, etapas.",
+                    "layers",
                 ),
-                ("Regras de negócio", "Fase 1 — em preparação."),
+                ("Regras de negócio", "Fase 1 — em preparação.", "clipboard_list"),
                 (
                     "Conformidade",
                     "Segurança da infraestrutura, criptografia, backup, resposta a incidente.",
+                    "security",
                 ),
-                ("Técnico", "Arquitetura, estratégia de testes, anti-padrões."),
+                ("Técnico", "Arquitetura, estratégia de testes, anti-padrões.", "code"),
             ]:
                 with ui.row().classes("w-full items-start q-mb-sm"):
-                    ui.label(f"• {secao}").classes("text-weight-medium")
+                    ui.icon(icone).classes("text-weight-medium q-ml-sm")
+                    ui.label(f"{secao}").classes("text-weight-medium q-ml-sm")
                     ui.label(descricao).classes("text-caption q-ml-sm")
 
 
-# Serve os arquivos estáticos do MkDocs em /docs quando disponíveis.
+# Serve os arquivos estáticos do MkDocs (CSS, JS, imagens, páginas) em /docs.
 if _mkdocs_available():
     app.add_static_files("/docs", str(SITE_DIR))
-
-    @ui.page("/docs/{path_name:path}")
-    async def docs_page(path_name: str) -> None:
-        """Serve páginas estáticas do MkDocs sob /docs/."""
-        # O NiceGUI já serve arquivos estáticos via add_static_files; esta rota
-        # existe para garantir que caminhos como /docs/ funcionem corretamente.
-        ui.open(f"/docs/{path_name}", new_tab=False)
 
 
 def run() -> None:
@@ -106,7 +111,7 @@ def run() -> None:
     ui.run(
         title="schema-check",
         host="0.0.0.0",
-        port=8080,
+        port=8123,
         reload=False,
         storage_secret="schema-check-research-tool-do-not-use-in-production",
     )
