@@ -2,7 +2,6 @@
 
 # A aplicação roda em Docker. O MkDocs também roda em container: a máquina do
 # desenvolvedor só precisa de uv (testes, lint e formatação) e Docker.
-IMAGE ?= schema-check/web:dev
 DOCS_IMAGE ?= schema-check/docs:dev
 COMPOSE ?= docker compose -f dev/compose.yml
 
@@ -13,7 +12,7 @@ help: ## Lista os comandos disponíveis
 		| awk -F':.*?## ' '{ printf "  make %-10s %s\n", $$1, $$2 }'
 
 build: ## Constrói a imagem Docker da aplicação
-	@docker build --file Dockerfile --target app --tag $(IMAGE) .
+	@$(COMPOSE) build
 
 dist: ## Gera o site estático do MkDocs em site/
 	@docker build --quiet --file Dockerfile --target docs --tag $(DOCS_IMAGE) .
@@ -23,8 +22,8 @@ dist: ## Gera o site estático do MkDocs em site/
 		-v "$(CURDIR)/site":/site \
 		$(DOCS_IMAGE) build --clean --strict --site-dir /site
 
-start: build ## Sobe a aplicação em Docker em http://localhost:47123
-	@$(COMPOSE) up -d --no-build
+start: ## Sobe a aplicação em Docker em http://localhost:47123
+	@$(COMPOSE) up -d
 
 stop: ## Para os contêineres da aplicação
 	@$(COMPOSE) stop
