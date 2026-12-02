@@ -2,17 +2,17 @@
 
 Documentação do **schema-check** — ferramenta de coleta e correção de instrumentos de Terapia do Esquema para uma pesquisa de mestrado.
 
-Este site reúne toda a parte teórica, documental e de pesquisa do projeto: o estudo, o instrumento, o modelo de pontuação, a ética em pesquisa, o licenciamento, o glossário, a especificação técnica e as regras de negócio.
+Este site reúne a documentação do **propósito do projeto**: o estudo, o instrumento, o modelo de pontuação, a ética em pesquisa, o licenciamento, o glossário e as regras de negócio.
 
-A [mecânica do projeto](https://github.com/bernardolm/schema-check) — como gerar este website, usar o Docker e rodar os comandos do Makefile — está no repositório principal (README.md).
+A documentação técnica — especificação, arquitetura e segurança — e a mecânica do projeto — como gerar este website, usar o Docker e rodar os comandos do Makefile — ficam na raiz do repositório: [`SPECS.md`](https://github.com/bernardolm/schema-check/blob/main/SPECS.md), [`ARCHITECTURE.md`](https://github.com/bernardolm/schema-check/blob/main/ARCHITECTURE.md), [`SECURITY.md`](https://github.com/bernardolm/schema-check/blob/main/SECURITY.md) e [`README.md`](https://github.com/bernardolm/schema-check/blob/main/README.md).
 
 !!! info "Como ler esta documentação"
 
-    O site foi organizado para apresentar o **estudo e a pesquisa primeiro** e a **especificação técnica depois**. Cada página deve apontar para fontes mais específicas quando necessário. Use a busca no topo para localizar um tema, decisão ou referência.
+    O site foi organizado para apresentar o **estudo e a pesquisa primeiro**. Cada página aponta para fontes mais específicas quando necessário. Use a busca no topo para localizar um tema, decisão ou referência.
 
 <div class="grid cards" markdown>
 
-- :material-school-outline: **Estudo de mestrado**
+- **Estudo de mestrado**
 
     ***
 
@@ -20,7 +20,7 @@ A [mecânica do projeto](https://github.com/bernardolm/schema-check) — como ge
 
     [Ir para o estudo](estudo/index.md)
 
-- :material-file-cog-outline: **Pesquisa e ética**
+- **Pesquisa e ética**
 
     ***
 
@@ -28,7 +28,7 @@ A [mecânica do projeto](https://github.com/bernardolm/schema-check) — como ge
 
     [Ver pesquisa e ética](pesquisa/index.md)
 
-- :material-book-outline: **Glossário**
+- **Glossário**
 
     ***
 
@@ -36,37 +36,13 @@ A [mecânica do projeto](https://github.com/bernardolm/schema-check) — como ge
 
     [Ver glossário](glossario/index.md)
 
-- :material-file-document-outline: **Especificação técnica**
-
-    ***
-
-    Escopo do sistema, requisitos, arquitetura Cosmic Python, infraestrutura e etapas de implementação.
-
-    [Ver especificação](especificacao/index.md)
-
-- :material-file-text-search-outline: **Regras de negócio**
+- **Regras de negócio**
 
     ***
 
     Fórmulas, casos-limite, dados ausentes e matriz de rastreabilidade (fase 1 — em preparação).
 
     [Ver regras de negócio](regras-de-negocio/index.md)
-
-- :material-file-cog-outline: **Conformidade**
-
-    ***
-
-    Segurança da infraestrutura, criptografia, backup, auditoria e incidentes.
-
-    [Ver conformidade](conformidade/index.md)
-
-- :material-cog-outline: **Técnico**
-
-    ***
-
-    Arquitetura, camadas, casos de uso e anti-padrões.
-
-    [Ver técnico](tecnico/index.md)
 
 </div>
 

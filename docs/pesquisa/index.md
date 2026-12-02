@@ -8,7 +8,7 @@ O schema-check é uma ferramenta de apoio a uma pesquisa de mestrado com seres h
 
 <div class="grid cards" markdown>
 
-- :material-file-cog-outline: **Ética em pesquisa e conformidade**
+- **Ética em pesquisa e conformidade**
 
     ***
 
@@ -16,7 +16,7 @@ O schema-check é uma ferramenta de apoio a uma pesquisa de mestrado com seres h
 
     [Ir para a ética](etica.md)
 
-- :material-document-circle-outline: **Licenciamento dos instrumentos**
+- **Licenciamento dos instrumentos**
 
     ***
 
@@ -24,7 +24,7 @@ O schema-check é uma ferramenta de apoio a uma pesquisa de mestrado com seres h
 
     [Ir para o licenciamento](licenciado.md)
 
-- :material-shield-account-outline: **CFP e SATEPSI**
+- **CFP e SATEPSI**
 
     ***
 
@@ -32,7 +32,7 @@ O schema-check é uma ferramenta de apoio a uma pesquisa de mestrado com seres h
 
     [Ir para o CFP/SATEPSI](cfp-satepsi.md)
 
-- :material-account-tie-outline: **Vínculo terapêutico e pesquisa**
+- **Vínculo terapêutico e pesquisa**
 
     ***
 

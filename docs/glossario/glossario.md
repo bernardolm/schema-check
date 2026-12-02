@@ -200,22 +200,22 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 
 | Símbolo | Significado | Onde aparece |
 |---|---|---|
-| `x_i` | Resposta ao item `i`, em `{1, 2, 3, 4, 5, 6}` | Estudo §5.1 |
-| `I_s` | Conjunto de itens do esquema `s` | Estudo §5.1 |
-| `S_s` | Soma bruta do esquema `s` (5–30 no YSQ-S3) | Estudo §5.2 |
-| `M_s` | Média do esquema `s` (1–6) | Estudo §5.2 |
-| `C_s` | Contagem de itens com escore 5 ou 6 no esquema `s` | Estudo §5.2 |
-| `D_d` | Escore do domínio `d` | Estudo §5.4 |
-| `H_t` | Escore da armadilha `t`: máximo dos quatro valores | Estudo §5.5 |
-| `α` | Alfa de Cronbach, consistência interna | Estudo §3.5 |
-| `ω` | Ômega de McDonald, consistência interna | Estudo §3.5 |
-| `ICC` | Coeficiente de correlação intraclasse | Estudo §3.5 |
-| `r` | Coeficiente de correlação | Estudo §3.5 |
-| `g` | g de Hedges, tamanho de efeito | Estudo §3.6 |
-| `SMD` | Diferença média padronizada | Estudo §3.6 |
-| `RR` | Risco relativo | Estudo §3.6 |
-| `z` | Escore padronizado: `(M_s − μ_s) / σ_s` | Estudo §5.6 |
-| `T` | Escore T: `50 + 10·z` | Estudo §5.6 |
+| `x_i` | Resposta ao item `i`, em `{1, 2, 3, 4, 5, 6}` | [Pontuação](../estudo/pontuacao.md) |
+| `I_s` | Conjunto de itens do esquema `s` | [Pontuação](../estudo/pontuacao.md) |
+| `S_s` | Soma bruta do esquema `s` (5–30 no YSQ-S3) | [Pontuação](../estudo/pontuacao.md) |
+| `M_s` | Média do esquema `s` (1–6) | [Pontuação](../estudo/pontuacao.md) |
+| `C_s` | Contagem de itens com escore 5 ou 6 no esquema `s` | [Pontuação](../estudo/pontuacao.md) |
+| `D_d` | Escore do domínio `d` | [Pontuação](../estudo/pontuacao.md) |
+| `H_t` | Escore da armadilha `t`: máximo dos quatro valores | [Pontuação](../estudo/pontuacao.md) |
+| `α` | Alfa de Cronbach, consistência interna | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `ω` | Ômega de McDonald, consistência interna | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `ICC` | Coeficiente de correlação intraclasse | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `r` | Coeficiente de correlação | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `g` | g de Hedges, tamanho de efeito | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `SMD` | Diferença média padronizada | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `RR` | Risco relativo | [Fundamentação](../estudo/fundamento-teorico.md) |
+| `z` | Escore padronizado: `(M_s − μ_s) / σ_s` | [Pontuação](../estudo/pontuacao.md) |
+| `T` | Escore T: `50 + 10·z` | [Pontuação](../estudo/pontuacao.md) |
 
 ## 8. Termos do projeto
 
@@ -237,4 +237,4 @@ Termos, siglas e notação usados no **schema-check**. O objetivo é que pesquis
 4. **Termo sem fonte** → marcar como **hipótese do projeto**, nunca como padrão científico.
 5. **Termo licenciado** → descrever o conceito, nunca reproduzir o item ou a grade de interpretação.
 
-As referências completas estão no Estudo §Referências.
+As referências completas estão em [Referências bibliográficas](../estudo/referencias.md).

@@ -10,7 +10,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
 <div class="grid cards" markdown>
 
-- :material-file-cog-outline: **Contexto da pesquisa**
+- **Contexto da pesquisa**
 
     ***
 
@@ -18,7 +18,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
     [Ir para o contexto](contexto.md)
 
-- :material-book-open-outline: **Fundamentação científica**
+- **Fundamentação científica**
 
     ***
 
@@ -26,7 +26,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
     [Ir para o fundamento](fundamento-teorico.md)
 
-- :material-checklist-outline: **Exigências da coleta**
+- **Exigências da coleta**
 
     ***
 
@@ -34,7 +34,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
     [Ir para as exigências](exigencias.md)
 
-- :material-calculator-outline: **Modelo de pontuação e índices**
+- **Modelo de pontuação e índices**
 
     ***
 
@@ -42,7 +42,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
     [Ir para a pontuação](pontuacao.md)
 
-- :material-balance-scale-outline: **Princípios do projeto**
+- **Princípios do projeto**
 
     ***
 
@@ -50,7 +50,7 @@ Esta seção reúne o contexto, a fundamentação científica, os instrumentos, 
 
     [Ir para os princípios](principios.md)
 
-- :material-book-bibliography-outline: **Referências bibliográficas**
+- **Referências bibliográficas**
 
     ***
 
