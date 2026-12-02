@@ -1,0 +1,11 @@
+# Ordem e títulos do menu desta pasta.
+use_index_title: true
+flatten_single_child_sections: true
+nav:
+  - Visão geral: index.md
+  - Ética em pesquisa e conformidade: etica.md
+  - Licenciamento dos instrumentos: licenciado.md
+  - CFP e SATEPSI: cfp-satepsi.md
+  - Vínculo terapêutico e pesquisa: vinculo.md
+  - glob: "*"
+    ignore_no_matches: true

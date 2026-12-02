@@ -1,0 +1,14 @@
+# Ordem e títulos do menu desta pasta.
+use_index_title: true
+flatten_single_child_sections: true
+nav:
+  - Visão geral: index.md
+  - Contexto da pesquisa: contexto.md
+  - Fundamentação científica: fundamento-teorico.md
+  - Instrumentos (YSQ-S3 e Lifetraps): instrumentos.md
+  - Exigências da coleta: exigencias.md
+  - Modelo de pontuação e índices: pontuacao.md
+  - Princípios do projeto: principios.md
+  - Referências bibliográficas: referencias.md
+  - glob: "*"
+    ignore_no_matches: true
