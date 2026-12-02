@@ -32,7 +32,7 @@ ENV PATH="/opt/app/bin:$PATH"
 ENV PYTHONPATH=/app/src
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 COPY pyproject.toml uv.lock /opt/project/
-RUN cd /opt/project && uv sync --frozen --no-install-project --no-cache
+RUN cd /opt/project && uv sync --frozen --no-dev --no-install-project --no-cache
 
 WORKDIR /app
 
