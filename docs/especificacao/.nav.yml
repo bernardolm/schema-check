@@ -1,0 +1,12 @@
+# Ordem e títulos do menu desta pasta.
+use_index_title: true
+flatten_single_child_sections: true
+nav:
+  - Visão geral: index.md
+  - Escopo do sistema: escopo.md
+  - Requisitos: requisitos.md
+  - Arquitetura: arquitetura.md
+  - Infraestrutura e execução: infraestrutura.md
+  - Etapas do projeto: etapas.md
+  - glob: "*"
+    ignore_no_matches: true
